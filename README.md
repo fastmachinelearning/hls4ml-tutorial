@@ -1,7 +1,7 @@
 # hls4ml-tutorial: Tutorial notebooks for `hls4ml`
 
 
-[![Jupyter Book Badge](https://jupyterbook.org/badge.svg)](https://fastmachinelearning.org/hls4ml-tutorial)
+[![Jupyter Book Badge](https://raw.githubusercontent.com/jupyter-book/jupyter-book/v1/docs/images/badge.svg)](https://fastmachinelearning.org/hls4ml-tutorial)
 ![deploy-book](https://github.com/fastmachinelearning/hls4ml-tutorial/actions/workflows/deploy.yml/badge.svg)
 [![Code style: black](https://img.shields.io/badge/code%20style-black-000000.svg)](https://github.com/psf/black)
 [![pre-commit](https://img.shields.io/badge/pre--commit-enabled-brightgreen?logo=pre-commit&logoColor=white)](https://github.com/pre-commit/pre-commit)

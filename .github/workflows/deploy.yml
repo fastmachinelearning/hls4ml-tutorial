@@ -40,8 +40,11 @@ jobs:
 
     - name: Build the book
       shell: bash -l {0}
+      env:
+        BASE_URL: /hls4ml-tutorial
       run: |
-        jupyter-book build .
+        jupyter-book build --html
+        test -f _build/html/index.html
 
     - name: GitHub Pages action
       uses: peaceiris/actions-gh-pages@v4.1.0
