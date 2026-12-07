@@ -1,0 +1,35 @@
+version: 1
+project:
+  title: hls4ml tutorial
+  authors:
+    - name: Fast ML team
+  github: fastmachinelearning/hls4ml-tutorial
+  thebe:
+    binder:
+      repo: fastmachinelearning/hls4ml-tutorial
+      provider: github
+      url: https://mybinder.org
+      ref: main
+  exports:
+    - format: pdf
+      template: plain_latex_book
+      output: exports/book.pdf
+  toc:
+    - file: README.md
+    - file: 1_getting_started/1a_train_keras.ipynb
+    - file: 1_getting_started/1b_train_pytorch.ipynb
+    - file: 1_getting_started/1c_hls4ml_synth.ipynb
+    - file: 2_quantization/2a_qkeras.ipynb
+    - file: 2_quantization/2b_brevitas.ipynb
+    - file: 3_advanced_config/3a_reuse_factor.ipynb
+    - file: 3_advanced_config/3b_profiling.ipynb
+    - file: 4_advanced_models/4a_qkeras_cnn_svhn.ipynb
+    - file: 4_advanced_models/4b_snn.ipynb
+    - file: 6_more_models/6a_bdt.ipynb
+    - file: 6_more_models/6b_symbolic_regression.ipynb
+site:
+  options:
+    logo: images/hls4ml_logo.svg
+    favicon: images/hls4ml_logo.svg
+    folders: true
+  template: https://github.com/jupyter-book/myst-theme/releases/download/myst-to-react%401.4.1/book-theme.zip
