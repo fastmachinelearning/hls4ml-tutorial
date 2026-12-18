@@ -16,7 +16,7 @@ dependencies:
   - scikit-learn
   - pip:
       - hls4ml[keras-v3,qkeras-v3,onnx,sr,profiling,snn] @ git+https://github.com/fastmachinelearning/hls4ml.git
-      - git+https://github.com/fastmachinelearning/qkerasV3.git
+      - qkeras-v3>=1.3.0
       - brevitas
       - qonnx
       - conifer==1.8
