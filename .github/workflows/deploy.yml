@@ -40,8 +40,24 @@ jobs:
 
     - name: Build the book
       shell: bash -l {0}
+      env:
+        BASE_URL: /hls4ml-tutorial
       run: |
-        jupyter-book build .
+        set -euo pipefail
+        jupyter-book build --html --strict
+        test -s _build/html/index.html
+        python - <<'EOF'
+        import json
+        from pathlib import Path
+
+        html = Path('_build/html')
+        pages = json.loads((html / 'config.json').read_text())['projects'][0]['pages']
+        files = [html / page['slug'].replace('.', '/') / 'index.html' for page in pages if 'slug' in page]
+        missing = [str(f) for f in files if not f.is_file() or f.stat().st_size == 0]
+        if missing:
+            raise SystemExit(f'Pages missing from the build: {missing}')
+        print(f'All {len(files)} pages built')
+        EOF
 
     - name: GitHub Pages action
       uses: peaceiris/actions-gh-pages@v4.1.0

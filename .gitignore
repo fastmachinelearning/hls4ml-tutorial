@@ -3,6 +3,7 @@ __pycache__
 *~
 *.npy
 _build
+exports/
 .DS_Store
 .claude/
 hls4ml_prjs/
