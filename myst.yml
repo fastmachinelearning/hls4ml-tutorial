@@ -14,6 +14,11 @@ project:
     - format: pdf
       template: plain_latex_book
       output: exports/book.pdf
+  # The build looks up linked DOIs on doi.org and reports a failed lookup as an
+  # error, which makes `--strict` fail the deploy. Report it as a warning instead.
+  error_rules:
+    - rule: doi-link-valid
+      severity: warn
   toc:
     - file: README.md
     - file: 1_getting_started/1a_train_keras.ipynb

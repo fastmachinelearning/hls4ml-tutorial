@@ -13,10 +13,10 @@ There are several ways to run the tutorial notebooks:
 [![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/fastmachinelearning/hls4ml-tutorial/HEAD)
 
 ## Conda
-Running the tutorials requires AMD Vitis HLS to be installed, see [here](https://www.xilinx.com/support/download/index.html/content/xilinx/en/downloadNav/vitis.html).
+Running the tutorials requires AMD Vitis (which includes Vitis HLS) to be installed, see [here](https://www.xilinx.com/support/download/index.html/content/xilinx/en/downloadNav/vitis.html).
 After the installation, the necessary environmental variables can be set using
 ```
-source /path/to/your/installtion/Xilinx/Vitis_HLS/202X.X/settings64.(c)sh
+source /path/to/your/installation/Xilinx/Vitis/202X.X/settings64.(c)sh
 ```
 
 The Python environment used for the tutorials is specified in the `environment.yml` file.
@@ -24,7 +24,7 @@ It can be setup like:
 ```bash
 conda env create -f environment.yml
 conda activate hls4ml-tutorial
-source /path/to/your/installtion/Xilinx/Vitis_HLS/202X.X/settings64.(c)sh
+source /path/to/your/installation/Xilinx/Vitis/202X.X/settings64.(c)sh
 ```
 
 ## Companion material
