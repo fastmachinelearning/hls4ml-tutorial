@@ -1,0 +1,1243 @@
+
+****** vitis-run v2024.1 (64-bit)
+  **** SW Build 5074859 on 2024-05-20-23:21:20
+  **** Start of session at: Mon Jun  8 17:18:03 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+
+INFO: [vitis-run 82-31] Launching vitis_hls: vitis_hls -nolog -run tcl -f /home/b/Physics/hls4ml/examples/snn_example/test/build_prj.tcl -work_dir /home/b/Physics/hls4ml/examples/snn_example/test
+
+****** Vitis HLS - High-Level Synthesis from C, C++ and OpenCL v2024.1 (64-bit)
+  **** SW Build 5069499 on May 21 2024
+  **** IP Build 5075265 on Wed May 22 21:45:21 MDT 2024
+  **** SharedData Build 5076995 on Wed May 22 18:29:18 MDT 2024
+  **** Start of session at: Mon Jun  8 17:18:04 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source /tools/Xilinx/Vitis_HLS/2024.1/scripts/vitis_hls/hls.tcl -notrace
+INFO: [HLS 200-10] For user 'b' on host 'b-comp' (Linux_x86_64 version 6.12.64-1-MANJARO) on Mon Jun 08 17:18:05 IST 2026
+INFO: [HLS 200-10] On os "Manjaro Linux"
+INFO: [HLS 200-10] In directory '/home/b/Physics/hls4ml/examples/snn_example/test'
+Sourcing Tcl script '/home/b/Physics/hls4ml/examples/snn_example/test/build_prj.tcl'
+INFO: [HLS 200-1510] Running: open_project -reset test_prj 
+INFO: [HLS 200-10] Opening and resetting project '/home/b/Physics/hls4ml/examples/snn_example/test/test_prj'.
+INFO: [HLS 200-1510] Running: set_top test 
+INFO: [HLS 200-1510] Running: add_files firmware/test.cpp -cflags -std=c++0x 
+INFO: [HLS 200-10] Adding design file 'firmware/test.cpp' to the project
+INFO: [HLS 200-1510] Running: add_files -tb test_test.cpp -cflags -std=c++0x 
+INFO: [HLS 200-10] Adding test bench file 'test_test.cpp' to the project
+INFO: [HLS 200-1510] Running: add_files -tb firmware/weights 
+INFO: [HLS 200-10] Adding test bench file 'firmware/weights' to the project
+INFO: [HLS 200-1510] Running: add_files -tb tb_data 
+INFO: [HLS 200-10] Adding test bench file 'tb_data' to the project
+INFO: [HLS 200-1510] Running: open_solution -reset solution1 
+INFO: [HLS 200-10] Creating and opening solution '/home/b/Physics/hls4ml/examples/snn_example/test/test_prj/solution1'.
+INFO: [HLS 200-10] Cleaning up the solution database.
+INFO: [HLS 200-1505] Using default flow_target 'vivado'
+Resolution: For help on HLS 200-1505 see docs.xilinx.com/access/sources/dita/topic?Doc_Version=2024.1%20English&url=ug1448-hls-guidance&resourceid=200-1505.html
+INFO: [HLS 200-1510] Running: config_array_partition -maximum_size 4096 
+ERROR: [HLS 200-101] config_array_partition: Unknown option '-maximum_size'.
+ERROR: [HLS 200-101] config_array_partition: Unknown option '4096'.
+SYNTAX 
+  config_array_partition [OPTIONS]
+    -auto_partition_threshold <uint:*4*> *** DEPRECATED***
+    -auto_promotion_threshold <uint:*64*> *** DEPRECATED***
+    -complete_threshold <uint:*4*> 
+    -throughput_driven <off|auto|aggressive|*on*>
+
+SEE ALSO
+  INI: syn.array_partition.complete_threshold syn.array_partition.throughput_driven
+  docs.xilinx.com/access/sources/dita/topic?Doc_Version=2024.1%20English&url=ug1399-vitis-hls&resourceid=vyw1583260160301.html
+
+INFO: [HLS 200-1510] Running: config_compile -name_max_length 80 
+INFO: [XFORM 203-1161] The maximum of name length is set to 80.
+INFO: [HLS 200-1510] Running: set_part xczu7ev-ffvc1156-2-e 
+INFO: [HLS 200-1611] Setting target device to 'xczu7ev-ffvc1156-2-e'
+INFO: [XFORM 203-1161] The maximum of name length is set to 80.
+INFO: [HLS 200-1510] Running: config_schedule -enable_dsp_full_reg=false 
+INFO: [HLS 200-1510] Running: create_clock -period 5 -name default 
+INFO: [SYN 201-201] Setting up clock 'default' with a period of 5ns.
+INFO: [HLS 200-1510] Running: set_clock_uncertainty 18% default 
+INFO: [SYN 201-201] Setting up clock 'default' with an uncertainty of 0.9ns.
+***** C SIMULATION *****
+INFO: [HLS 200-1510] Running: csim_design 
+INFO: [SIM 211-2] *************** CSIM start ***************
+INFO: [SIM 211-4] CSIM will launch CLANG as the compiler.
+INFO: [HLS 200-2036] Building debug C Simulation binaries
+   Compiling ../../../../test_test.cpp in debug mode
+   Compiling ../../../../firmware/test.cpp in debug mode
+   Generating csim.exe
+INFO: Unable to open input/predictions file, using default input.
+0 
+1 
+0 
+0 
+0 
+INFO: Saved inference results to file: tb_data/csim_results.log
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1
+INFO: [SIM 211-1] CSim done with 0 errors.
+INFO: [SIM 211-3] *************** CSIM finish ***************
+INFO: [HLS 200-2161] Finished Command csim_design Elapsed time: 00:00:03; Allocated memory: 0.031 MB.
+***** C SIMULATION COMPLETED IN 0h0m3s *****
+***** C/RTL SYNTHESIS *****
+INFO: [HLS 200-1510] Running: csynth_design 
+INFO: [HLS 200-111] Finished File checks and directory preparation: CPU user time: 0.04 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.04 seconds; current allocated memory: 326.730 MB.
+INFO: [HLS 200-10] Analyzing design file 'firmware/test.cpp' ... 
+WARNING: [HLS 207-5538] 'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead (firmware/nnet_utils/nnet_dense_resource.h:33:9)
+WARNING: [HLS 207-5538] 'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead (firmware/nnet_utils/nnet_dense_resource.h:107:9)
+WARNING: [HLS 207-5538] 'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead (firmware/nnet_utils/nnet_dense_resource.h:189:9)
+WARNING: [HLS 214-113] Either use an argument of the function or declare the variable inside the dataflow loop body (firmware/test.cpp:41:59)
+Resolution: For help on HLS 214-113 see docs.xilinx.com/access/sources/dita/topic?Doc_Version=2024.1%20English&url=ug1448-hls-guidance&resourceid=214-113.html
+WARNING: [HLS 214-113] Either use an argument of the function or declare the variable inside the dataflow loop body (firmware/test.cpp:41:63)
+Resolution: For help on HLS 214-113 see docs.xilinx.com/access/sources/dita/topic?Doc_Version=2024.1%20English&url=ug1448-hls-guidance&resourceid=214-113.html
+WARNING: [HLS 214-113] Either use an argument of the function or declare the variable inside the dataflow loop body (firmware/test.cpp:43:75)
+Resolution: For help on HLS 214-113 see docs.xilinx.com/access/sources/dita/topic?Doc_Version=2024.1%20English&url=ug1448-hls-guidance&resourceid=214-113.html
+WARNING: [HLS 214-113] Either use an argument of the function or declare the variable inside the dataflow loop body (firmware/test.cpp:43:84)
+Resolution: For help on HLS 214-113 see docs.xilinx.com/access/sources/dita/topic?Doc_Version=2024.1%20English&url=ug1448-hls-guidance&resourceid=214-113.html
+WARNING: [HLS 214-113] Either use an argument of the function or declare the variable inside the dataflow loop body (firmware/test.cpp:45:70)
+Resolution: For help on HLS 214-113 see docs.xilinx.com/access/sources/dita/topic?Doc_Version=2024.1%20English&url=ug1448-hls-guidance&resourceid=214-113.html
+WARNING: [HLS 214-113] Either use an argument of the function or declare the variable inside the dataflow loop body (firmware/test.cpp:45:74)
+Resolution: For help on HLS 214-113 see docs.xilinx.com/access/sources/dita/topic?Doc_Version=2024.1%20English&url=ug1448-hls-guidance&resourceid=214-113.html
+WARNING: [HLS 200-471] Dataflow form checks found 6 issue(s) in file firmware/test.cpp
+Resolution: For help on HLS 200-471 see docs.xilinx.com/access/sources/dita/topic?Doc_Version=2024.1%20English&url=ug1448-hls-guidance&resourceid=200-471.html
+WARNING: [HLS 207-5292] unused parameter 'keep' (firmware/nnet_utils/nnet_helpers.h:285:99)
+WARNING: [HLS 207-5292] unused parameter 'data' (firmware/nnet_utils/nnet_function_stubs.h:14:36)
+WARNING: [HLS 207-5292] unused parameter 'buffer' (firmware/nnet_utils/nnet_function_stubs.h:15:36)
+WARNING: [HLS 207-5292] unused parameter 'partition' (firmware/nnet_utils/nnet_function_stubs.h:16:44)
+WARNING: [HLS 207-5292] unused parameter 'data' (firmware/nnet_utils/nnet_function_stubs.h:24:24)
+WARNING: [HLS 207-5292] unused parameter 'buffer' (firmware/nnet_utils/nnet_function_stubs.h:25:24)
+WARNING: [HLS 207-5292] unused parameter 'partition' (firmware/nnet_utils/nnet_function_stubs.h:26:32)
+WARNING: [HLS 207-5292] unused parameter 'data' (firmware/nnet_utils/nnet_function_stubs.h:33:30)
+WARNING: [HLS 207-5292] unused parameter 'res' (firmware/nnet_utils/nnet_function_stubs.h:33:58)
+WARNING: [HLS 207-5292] unused parameter 'weights' (firmware/nnet_utils/nnet_function_stubs.h:34:51)
+WARNING: [HLS 207-5292] unused parameter 'biases' (firmware/nnet_utils/nnet_function_stubs.h:35:49)
+WARNING: [HLS 207-5292] unused parameter 'data' (firmware/nnet_utils/nnet_function_stubs.h:42:30)
+WARNING: [HLS 207-5292] unused parameter 'res' (firmware/nnet_utils/nnet_function_stubs.h:42:58)
+WARNING: [HLS 207-5292] unused parameter 'weights' (firmware/nnet_utils/nnet_function_stubs.h:43:51)
+WARNING: [HLS 207-5292] unused parameter 'biases' (firmware/nnet_utils/nnet_function_stubs.h:44:49)
+WARNING: [HLS 207-5292] unused parameter 'data' (firmware/nnet_utils/nnet_function_stubs.h:51:29)
+WARNING: [HLS 207-5292] unused parameter 'res' (firmware/nnet_utils/nnet_function_stubs.h:51:80)
+WARNING: [HLS 207-5292] unused parameter 'weights' (firmware/nnet_utils/nnet_function_stubs.h:52:50)
+WARNING: [HLS 207-5292] unused parameter 'biases' (firmware/nnet_utils/nnet_function_stubs.h:53:48)
+WARNING: [HLS 207-5292] unused parameter 'data' (firmware/nnet_utils/nnet_code_gen.h:16:39)
+WARNING: [HLS 207-5292] unused parameter 'res' (firmware/nnet_utils/nnet_code_gen.h:17:38)
+WARNING: [HLS 207-5292] unused parameter 'weights' (firmware/nnet_utils/nnet_code_gen.h:18:60)
+WARNING: [HLS 207-5292] unused parameter 'biases' (firmware/nnet_utils/nnet_code_gen.h:19:58)
+INFO: [HLS 200-111] Finished Source Code Analysis and Preprocessing: CPU user time: 4.21 seconds. CPU system time: 0.81 seconds. Elapsed time: 5.05 seconds; current allocated memory: 331.562 MB.
+INFO: [HLS 200-777] Using interface defaults for 'Vivado' flow target.
+INFO: [HLS 200-1995] There were 4,329 instructions in the design after the 'Compile/Link' phase of compilation. See the Design Size Report for more details: /home/b/Physics/hls4ml/examples/snn_example/test/test_prj/solution1/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 3,272 instructions in the design after the 'Unroll/Inline (step 1)' phase of compilation. See the Design Size Report for more details: /home/b/Physics/hls4ml/examples/snn_example/test/test_prj/solution1/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 1,224 instructions in the design after the 'Unroll/Inline (step 2)' phase of compilation. See the Design Size Report for more details: /home/b/Physics/hls4ml/examples/snn_example/test/test_prj/solution1/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 1,068 instructions in the design after the 'Unroll/Inline (step 3)' phase of compilation. See the Design Size Report for more details: /home/b/Physics/hls4ml/examples/snn_example/test/test_prj/solution1/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 885 instructions in the design after the 'Unroll/Inline (step 4)' phase of compilation. See the Design Size Report for more details: /home/b/Physics/hls4ml/examples/snn_example/test/test_prj/solution1/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 427 instructions in the design after the 'Array/Struct (step 1)' phase of compilation. See the Design Size Report for more details: /home/b/Physics/hls4ml/examples/snn_example/test/test_prj/solution1/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 403 instructions in the design after the 'Array/Struct (step 2)' phase of compilation. See the Design Size Report for more details: /home/b/Physics/hls4ml/examples/snn_example/test/test_prj/solution1/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 409 instructions in the design after the 'Array/Struct (step 3)' phase of compilation. See the Design Size Report for more details: /home/b/Physics/hls4ml/examples/snn_example/test/test_prj/solution1/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 640 instructions in the design after the 'Array/Struct (step 4)' phase of compilation. See the Design Size Report for more details: /home/b/Physics/hls4ml/examples/snn_example/test/test_prj/solution1/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 637 instructions in the design after the 'Array/Struct (step 5)' phase of compilation. See the Design Size Report for more details: /home/b/Physics/hls4ml/examples/snn_example/test/test_prj/solution1/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 607 instructions in the design after the 'Performance (step 1)' phase of compilation. See the Design Size Report for more details: /home/b/Physics/hls4ml/examples/snn_example/test/test_prj/solution1/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 603 instructions in the design after the 'Performance (step 2)' phase of compilation. See the Design Size Report for more details: /home/b/Physics/hls4ml/examples/snn_example/test/test_prj/solution1/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 603 instructions in the design after the 'Performance (step 3)' phase of compilation. See the Design Size Report for more details: /home/b/Physics/hls4ml/examples/snn_example/test/test_prj/solution1/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 603 instructions in the design after the 'Performance (step 4)' phase of compilation. See the Design Size Report for more details: /home/b/Physics/hls4ml/examples/snn_example/test/test_prj/solution1/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 556 instructions in the design after the 'HW Transforms (step 1)' phase of compilation. See the Design Size Report for more details: /home/b/Physics/hls4ml/examples/snn_example/test/test_prj/solution1/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 545 instructions in the design after the 'HW Transforms (step 2)' phase of compilation. See the Design Size Report for more details: /home/b/Physics/hls4ml/examples/snn_example/test/test_prj/solution1/syn/report/csynth_design_size.rpt
+INFO: [HLS 214-415] Performing recursive inline in function 'nnet::dense<nnet::array<ap_fixed<8, 4, (ap_q_mode)5, (ap_o_mode)3, 0>, 2u>, nnet::array<ap_fixed<8, 4, (ap_q_mode)5, (ap_o_mode)3, 0>, 8u>, config2>' (firmware/nnet_utils/nnet_dense_stream.h:85:9)
+WARNING: [HLS 214-273] In function 'void nnet::dense_latency_wrapper<ap_fixed<8, 4, (ap_q_mode)5, (ap_o_mode)3, 0>, ap_fixed<8, 4, (ap_q_mode)5, (ap_o_mode)3, 0>, config2>(ap_fixed<8, 4, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<8, 4, (ap_q_mode)5, (ap_o_mode)3, 0>*, config2::weight_t*, config2::bias_t*)', Pragma conflict happens on 'INLINE' and 'PIPELINE' pragmas: same function (firmware/nnet_utils/nnet_dense_stream.h:15:0)
+INFO: [HLS 214-415] Performing recursive inline in function 'nnet::dense<nnet::array<ap_fixed<8, 4, (ap_q_mode)5, (ap_o_mode)3, 0>, 8u>, nnet::array<ap_fixed<8, 4, (ap_q_mode)5, (ap_o_mode)3, 0>, 2u>, config4>' (firmware/nnet_utils/nnet_dense_stream.h:85:9)
+WARNING: [HLS 214-273] In function 'void nnet::dense_latency_wrapper<ap_fixed<8, 4, (ap_q_mode)5, (ap_o_mode)3, 0>, ap_fixed<8, 4, (ap_q_mode)5, (ap_o_mode)3, 0>, config4>(ap_fixed<8, 4, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<8, 4, (ap_q_mode)5, (ap_o_mode)3, 0>*, config4::weight_t*, config4::bias_t*)', Pragma conflict happens on 'INLINE' and 'PIPELINE' pragmas: same function (firmware/nnet_utils/nnet_dense_stream.h:15:0)
+INFO: [HLS 214-131] Inlining function 'nnet::array<ap_fixed<8, 4, (ap_q_mode)5, (ap_o_mode)3, 0>, 2u>::operator[](unsigned long) (.3)' into 'void nnet::data_prepare<nnet::array<ap_fixed<8, 4, (ap_q_mode)5, (ap_o_mode)3, 0>, 2u>, config2>(hls::stream<nnet::array<ap_fixed<8, 4, (ap_q_mode)5, (ap_o_mode)3, 0>, 2u>, 0>&, nnet::array<ap_fixed<8, 4, (ap_q_mode)5, (ap_o_mode)3, 0>, 2u>::value_type*) (.10)' (firmware/nnet_utils/nnet_dense_stream.h:47:17)
+INFO: [HLS 214-131] Inlining function 'nnet::product::mult<ap_fixed<8, 4, (ap_q_mode)5, (ap_o_mode)3, 0>, ap_fixed<8, 4, (ap_q_mode)5, (ap_o_mode)3, 0> >::product(ap_fixed<8, 4, (ap_q_mode)5, (ap_o_mode)3, 0>, ap_fixed<8, 4, (ap_q_mode)5, (ap_o_mode)3, 0>)' into 'void nnet::dense_latency<ap_fixed<8, 4, (ap_q_mode)5, (ap_o_mode)3, 0>, ap_fixed<8, 4, (ap_q_mode)5, (ap_o_mode)3, 0>, config2>(ap_fixed<8, 4, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<8, 4, (ap_q_mode)5, (ap_o_mode)3, 0>*, config2::weight_t*, config2::bias_t*)' (firmware/nnet_utils/nnet_dense_latency.h:42:27)
+INFO: [HLS 214-131] Inlining function 'nnet::array<ap_fixed<8, 4, (ap_q_mode)5, (ap_o_mode)3, 0>, 8u>::operator[](unsigned long) (.5)' into 'void nnet::res_write<nnet::array<ap_fixed<8, 4, (ap_q_mode)5, (ap_o_mode)3, 0>, 8u>, config2>(nnet::array<ap_fixed<8, 4, (ap_q_mode)5, (ap_o_mode)3, 0>, 8u>::value_type*, hls::stream<nnet::array<ap_fixed<8, 4, (ap_q_mode)5, (ap_o_mode)3, 0>, 8u>, 0>&) (.8)' (firmware/nnet_utils/nnet_dense_stream.h:75:2)
+INFO: [HLS 214-131] Inlining function 'void nnet::data_prepare<nnet::array<ap_fixed<8, 4, (ap_q_mode)5, (ap_o_mode)3, 0>, 2u>, config2>(hls::stream<nnet::array<ap_fixed<8, 4, (ap_q_mode)5, (ap_o_mode)3, 0>, 2u>, 0>&, nnet::array<ap_fixed<8, 4, (ap_q_mode)5, (ap_o_mode)3, 0>, 2u>::value_type*) (.10)' into 'void nnet::dense<nnet::array<ap_fixed<8, 4, (ap_q_mode)5, (ap_o_mode)3, 0>, 2u>, nnet::array<ap_fixed<8, 4, (ap_q_mode)5, (ap_o_mode)3, 0>, 8u>, config2>(hls::stream<nnet::array<ap_fixed<8, 4, (ap_q_mode)5, (ap_o_mode)3, 0>, 2u>, 0>&, hls::stream<nnet::array<ap_fixed<8, 4, (ap_q_mode)5, (ap_o_mode)3, 0>, 8u>, 0>&, config2::weight_t*, config2::bias_t*)' (firmware/nnet_utils/nnet_dense_stream.h:93:2)
+INFO: [HLS 214-131] Inlining function 'void nnet::res_write<nnet::array<ap_fixed<8, 4, (ap_q_mode)5, (ap_o_mode)3, 0>, 8u>, config2>(nnet::array<ap_fixed<8, 4, (ap_q_mode)5, (ap_o_mode)3, 0>, 8u>::value_type*, hls::stream<nnet::array<ap_fixed<8, 4, (ap_q_mode)5, (ap_o_mode)3, 0>, 8u>, 0>&) (.8)' into 'void nnet::dense<nnet::array<ap_fixed<8, 4, (ap_q_mode)5, (ap_o_mode)3, 0>, 2u>, nnet::array<ap_fixed<8, 4, (ap_q_mode)5, (ap_o_mode)3, 0>, 8u>, config2>(hls::stream<nnet::array<ap_fixed<8, 4, (ap_q_mode)5, (ap_o_mode)3, 0>, 2u>, 0>&, hls::stream<nnet::array<ap_fixed<8, 4, (ap_q_mode)5, (ap_o_mode)3, 0>, 8u>, 0>&, config2::weight_t*, config2::bias_t*)' (firmware/nnet_utils/nnet_dense_stream.h:100:5)
+INFO: [HLS 214-131] Inlining function 'nnet::array<ap_fixed<8, 4, (ap_q_mode)5, (ap_o_mode)3, 0>, 8u>::operator[](unsigned long) (.5)' into 'void nnet::data_prepare<nnet::array<ap_fixed<8, 4, (ap_q_mode)5, (ap_o_mode)3, 0>, 8u>, config4>(hls::stream<nnet::array<ap_fixed<8, 4, (ap_q_mode)5, (ap_o_mode)3, 0>, 8u>, 0>&, nnet::array<ap_fixed<8, 4, (ap_q_mode)5, (ap_o_mode)3, 0>, 8u>::value_type*) (.4)' (firmware/nnet_utils/nnet_dense_stream.h:47:17)
+INFO: [HLS 214-131] Inlining function 'nnet::product::mult<ap_fixed<8, 4, (ap_q_mode)5, (ap_o_mode)3, 0>, ap_fixed<8, 4, (ap_q_mode)5, (ap_o_mode)3, 0> >::product(ap_fixed<8, 4, (ap_q_mode)5, (ap_o_mode)3, 0>, ap_fixed<8, 4, (ap_q_mode)5, (ap_o_mode)3, 0>)' into 'void nnet::dense_latency<ap_fixed<8, 4, (ap_q_mode)5, (ap_o_mode)3, 0>, ap_fixed<8, 4, (ap_q_mode)5, (ap_o_mode)3, 0>, config4>(ap_fixed<8, 4, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<8, 4, (ap_q_mode)5, (ap_o_mode)3, 0>*, config4::weight_t*, config4::bias_t*)' (firmware/nnet_utils/nnet_dense_latency.h:42:27)
+INFO: [HLS 214-131] Inlining function 'nnet::array<ap_fixed<8, 4, (ap_q_mode)5, (ap_o_mode)3, 0>, 2u>::operator[](unsigned long) (.3)' into 'void nnet::res_write<nnet::array<ap_fixed<8, 4, (ap_q_mode)5, (ap_o_mode)3, 0>, 2u>, config4>(nnet::array<ap_fixed<8, 4, (ap_q_mode)5, (ap_o_mode)3, 0>, 2u>::value_type*, hls::stream<nnet::array<ap_fixed<8, 4, (ap_q_mode)5, (ap_o_mode)3, 0>, 2u>, 0>&) (.1)' (firmware/nnet_utils/nnet_dense_stream.h:75:2)
+INFO: [HLS 214-131] Inlining function 'void nnet::data_prepare<nnet::array<ap_fixed<8, 4, (ap_q_mode)5, (ap_o_mode)3, 0>, 8u>, config4>(hls::stream<nnet::array<ap_fixed<8, 4, (ap_q_mode)5, (ap_o_mode)3, 0>, 8u>, 0>&, nnet::array<ap_fixed<8, 4, (ap_q_mode)5, (ap_o_mode)3, 0>, 8u>::value_type*) (.4)' into 'void nnet::dense<nnet::array<ap_fixed<8, 4, (ap_q_mode)5, (ap_o_mode)3, 0>, 8u>, nnet::array<ap_fixed<8, 4, (ap_q_mode)5, (ap_o_mode)3, 0>, 2u>, config4>(hls::stream<nnet::array<ap_fixed<8, 4, (ap_q_mode)5, (ap_o_mode)3, 0>, 8u>, 0>&, hls::stream<nnet::array<ap_fixed<8, 4, (ap_q_mode)5, (ap_o_mode)3, 0>, 2u>, 0>&, config4::weight_t*, config4::bias_t*)' (firmware/nnet_utils/nnet_dense_stream.h:93:2)
+INFO: [HLS 214-131] Inlining function 'void nnet::res_write<nnet::array<ap_fixed<8, 4, (ap_q_mode)5, (ap_o_mode)3, 0>, 2u>, config4>(nnet::array<ap_fixed<8, 4, (ap_q_mode)5, (ap_o_mode)3, 0>, 2u>::value_type*, hls::stream<nnet::array<ap_fixed<8, 4, (ap_q_mode)5, (ap_o_mode)3, 0>, 2u>, 0>&) (.1)' into 'void nnet::dense<nnet::array<ap_fixed<8, 4, (ap_q_mode)5, (ap_o_mode)3, 0>, 8u>, nnet::array<ap_fixed<8, 4, (ap_q_mode)5, (ap_o_mode)3, 0>, 2u>, config4>(hls::stream<nnet::array<ap_fixed<8, 4, (ap_q_mode)5, (ap_o_mode)3, 0>, 8u>, 0>&, hls::stream<nnet::array<ap_fixed<8, 4, (ap_q_mode)5, (ap_o_mode)3, 0>, 2u>, 0>&, config4::weight_t*, config4::bias_t*)' (firmware/nnet_utils/nnet_dense_stream.h:100:5)
+WARNING: [HLS 214-435] A depth specification is required for AXIS interface port 'layer5_out' for cosimulation. (firmware/test.cpp:10:0)
+INFO: [HLS 214-291] Loop 'VITIS_LOOP_150_1' is marked as complete unroll implied by the pipeline pragma (firmware/nnet_utils/nnet_snn.h:150:23)
+INFO: [HLS 214-291] Loop 'VITIS_LOOP_28_1' is marked as complete unroll implied by the pipeline pragma (firmware/nnet_utils/nnet_snn_stream.h:28:22)
+INFO: [HLS 214-291] Loop 'VITIS_LOOP_11_1' is marked as complete unroll implied by the pipeline pragma (firmware/nnet_utils/nnet_snn_stream.h:11:22)
+INFO: [HLS 214-291] Loop 'Result' is marked as complete unroll implied by the pipeline pragma (firmware/nnet_utils/nnet_dense_latency.h:64:5)
+INFO: [HLS 214-291] Loop 'Accum1' is marked as complete unroll implied by the pipeline pragma (firmware/nnet_utils/nnet_dense_latency.h:54:5)
+INFO: [HLS 214-291] Loop 'Accum2' is marked as complete unroll implied by the pipeline pragma (firmware/nnet_utils/nnet_dense_latency.h:56:9)
+INFO: [HLS 214-291] Loop 'ResetAccum' is marked as complete unroll implied by the pipeline pragma (firmware/nnet_utils/nnet_dense_latency.h:48:5)
+INFO: [HLS 214-291] Loop 'Product1' is marked as complete unroll implied by the pipeline pragma (firmware/nnet_utils/nnet_dense_latency.h:37:5)
+INFO: [HLS 214-291] Loop 'Product2' is marked as complete unroll implied by the pipeline pragma (firmware/nnet_utils/nnet_dense_latency.h:40:9)
+INFO: [HLS 214-291] Loop 'VITIS_LOOP_174_2' is marked as complete unroll implied by the pipeline pragma (firmware/nnet_utils/nnet_snn_stream.h:174:31)
+INFO: [HLS 214-291] Loop 'VITIS_LOOP_146_1' is marked as complete unroll implied by the pipeline pragma (firmware/nnet_utils/nnet_snn_stream.h:146:23)
+INFO: [HLS 214-186] Unrolling loop 'VITIS_LOOP_150_1' (firmware/nnet_utils/nnet_snn.h:150:23) in function 'nnet::reset_snn_membrane<config5>' completely with a factor of 2 (firmware/nnet_utils/nnet_snn.h:149:0)
+INFO: [HLS 214-186] Unrolling loop 'VITIS_LOOP_28_1' (firmware/nnet_utils/nnet_snn_stream.h:28:22) in function 'nnet::update_snn_membrane_pack<nnet::array<ap_fixed<8, 4, (ap_q_mode)5, (ap_o_mode)3, 0>, 2u>, config5>' completely with a factor of 2 (firmware/nnet_utils/nnet_snn_stream.h:26:0)
+INFO: [HLS 214-186] Unrolling loop 'VITIS_LOOP_11_1' (firmware/nnet_utils/nnet_snn_stream.h:11:22) in function 'nnet::zero_snn_pack<nnet::array<ap_int<8>, 1u> >' completely with a factor of 1 (firmware/nnet_utils/nnet_snn_stream.h:10:0)
+INFO: [HLS 214-186] Unrolling loop 'ResPackSingle' (firmware/nnet_utils/nnet_dense_stream.h:73:9) in function 'nnet::dense<nnet::array<ap_fixed<8, 4, (ap_q_mode)5, (ap_o_mode)3, 0>, 8u>, nnet::array<ap_fixed<8, 4, (ap_q_mode)5, (ap_o_mode)3, 0>, 2u>, config4>' completely with a factor of 2 (firmware/nnet_utils/nnet_dense_stream.h:84:0)
+INFO: [HLS 214-186] Unrolling loop 'DataPackSingle' (firmware/nnet_utils/nnet_dense_stream.h:45:9) in function 'nnet::dense<nnet::array<ap_fixed<8, 4, (ap_q_mode)5, (ap_o_mode)3, 0>, 8u>, nnet::array<ap_fixed<8, 4, (ap_q_mode)5, (ap_o_mode)3, 0>, 2u>, config4>' completely with a factor of 8 (firmware/nnet_utils/nnet_dense_stream.h:84:0)
+INFO: [HLS 214-186] Unrolling loop 'Result' (firmware/nnet_utils/nnet_dense_latency.h:64:5) in function 'nnet::dense_latency<ap_fixed<8, 4, (ap_q_mode)5, (ap_o_mode)3, 0>, ap_fixed<8, 4, (ap_q_mode)5, (ap_o_mode)3, 0>, config4>' completely with a factor of 2 (firmware/nnet_utils/nnet_dense_latency.h:15:0)
+INFO: [HLS 214-186] Unrolling loop 'Accum1' (firmware/nnet_utils/nnet_dense_latency.h:54:5) in function 'nnet::dense_latency<ap_fixed<8, 4, (ap_q_mode)5, (ap_o_mode)3, 0>, ap_fixed<8, 4, (ap_q_mode)5, (ap_o_mode)3, 0>, config4>' completely with a factor of 8 (firmware/nnet_utils/nnet_dense_latency.h:15:0)
+INFO: [HLS 214-186] Unrolling loop 'Accum2' (firmware/nnet_utils/nnet_dense_latency.h:56:9) in function 'nnet::dense_latency<ap_fixed<8, 4, (ap_q_mode)5, (ap_o_mode)3, 0>, ap_fixed<8, 4, (ap_q_mode)5, (ap_o_mode)3, 0>, config4>' completely with a factor of 2 (firmware/nnet_utils/nnet_dense_latency.h:15:0)
+INFO: [HLS 214-186] Unrolling loop 'ResetAccum' (firmware/nnet_utils/nnet_dense_latency.h:48:5) in function 'nnet::dense_latency<ap_fixed<8, 4, (ap_q_mode)5, (ap_o_mode)3, 0>, ap_fixed<8, 4, (ap_q_mode)5, (ap_o_mode)3, 0>, config4>' completely with a factor of 2 (firmware/nnet_utils/nnet_dense_latency.h:15:0)
+INFO: [HLS 214-186] Unrolling loop 'Product1' (firmware/nnet_utils/nnet_dense_latency.h:37:5) in function 'nnet::dense_latency<ap_fixed<8, 4, (ap_q_mode)5, (ap_o_mode)3, 0>, ap_fixed<8, 4, (ap_q_mode)5, (ap_o_mode)3, 0>, config4>' completely with a factor of 8 (firmware/nnet_utils/nnet_dense_latency.h:15:0)
+INFO: [HLS 214-186] Unrolling loop 'Product2' (firmware/nnet_utils/nnet_dense_latency.h:40:9) in function 'nnet::dense_latency<ap_fixed<8, 4, (ap_q_mode)5, (ap_o_mode)3, 0>, ap_fixed<8, 4, (ap_q_mode)5, (ap_o_mode)3, 0>, config4>' completely with a factor of 2 (firmware/nnet_utils/nnet_dense_latency.h:15:0)
+INFO: [HLS 214-186] Unrolling loop 'VITIS_LOOP_174_2' (firmware/nnet_utils/nnet_snn_stream.h:174:31) in function 'nnet::lif_neuron<nnet::array<ap_fixed<8, 4, (ap_q_mode)5, (ap_o_mode)3, 0>, 8u>, nnet::array<ap_fixed<8, 4, (ap_q_mode)5, (ap_o_mode)3, 0>, 8u>, config3>' completely with a factor of 8 (firmware/nnet_utils/nnet_snn_stream.h:134:0)
+INFO: [HLS 214-186] Unrolling loop 'VITIS_LOOP_146_1' (firmware/nnet_utils/nnet_snn_stream.h:146:23) in function 'nnet::lif_neuron<nnet::array<ap_fixed<8, 4, (ap_q_mode)5, (ap_o_mode)3, 0>, 8u>, nnet::array<ap_fixed<8, 4, (ap_q_mode)5, (ap_o_mode)3, 0>, 8u>, config3>' completely with a factor of 8 (firmware/nnet_utils/nnet_snn_stream.h:134:0)
+INFO: [HLS 214-186] Unrolling loop 'ResPackSingle' (firmware/nnet_utils/nnet_dense_stream.h:73:9) in function 'nnet::dense<nnet::array<ap_fixed<8, 4, (ap_q_mode)5, (ap_o_mode)3, 0>, 2u>, nnet::array<ap_fixed<8, 4, (ap_q_mode)5, (ap_o_mode)3, 0>, 8u>, config2>' completely with a factor of 8 (firmware/nnet_utils/nnet_dense_stream.h:84:0)
+INFO: [HLS 214-186] Unrolling loop 'DataPackSingle' (firmware/nnet_utils/nnet_dense_stream.h:45:9) in function 'nnet::dense<nnet::array<ap_fixed<8, 4, (ap_q_mode)5, (ap_o_mode)3, 0>, 2u>, nnet::array<ap_fixed<8, 4, (ap_q_mode)5, (ap_o_mode)3, 0>, 8u>, config2>' completely with a factor of 2 (firmware/nnet_utils/nnet_dense_stream.h:84:0)
+INFO: [HLS 214-186] Unrolling loop 'Result' (firmware/nnet_utils/nnet_dense_latency.h:64:5) in function 'nnet::dense_latency<ap_fixed<8, 4, (ap_q_mode)5, (ap_o_mode)3, 0>, ap_fixed<8, 4, (ap_q_mode)5, (ap_o_mode)3, 0>, config2>' completely with a factor of 8 (firmware/nnet_utils/nnet_dense_latency.h:15:0)
+INFO: [HLS 214-186] Unrolling loop 'Accum1' (firmware/nnet_utils/nnet_dense_latency.h:54:5) in function 'nnet::dense_latency<ap_fixed<8, 4, (ap_q_mode)5, (ap_o_mode)3, 0>, ap_fixed<8, 4, (ap_q_mode)5, (ap_o_mode)3, 0>, config2>' completely with a factor of 2 (firmware/nnet_utils/nnet_dense_latency.h:15:0)
+INFO: [HLS 214-186] Unrolling loop 'Accum2' (firmware/nnet_utils/nnet_dense_latency.h:56:9) in function 'nnet::dense_latency<ap_fixed<8, 4, (ap_q_mode)5, (ap_o_mode)3, 0>, ap_fixed<8, 4, (ap_q_mode)5, (ap_o_mode)3, 0>, config2>' completely with a factor of 8 (firmware/nnet_utils/nnet_dense_latency.h:15:0)
+INFO: [HLS 214-186] Unrolling loop 'ResetAccum' (firmware/nnet_utils/nnet_dense_latency.h:48:5) in function 'nnet::dense_latency<ap_fixed<8, 4, (ap_q_mode)5, (ap_o_mode)3, 0>, ap_fixed<8, 4, (ap_q_mode)5, (ap_o_mode)3, 0>, config2>' completely with a factor of 8 (firmware/nnet_utils/nnet_dense_latency.h:15:0)
+INFO: [HLS 214-186] Unrolling loop 'Product1' (firmware/nnet_utils/nnet_dense_latency.h:37:5) in function 'nnet::dense_latency<ap_fixed<8, 4, (ap_q_mode)5, (ap_o_mode)3, 0>, ap_fixed<8, 4, (ap_q_mode)5, (ap_o_mode)3, 0>, config2>' completely with a factor of 2 (firmware/nnet_utils/nnet_dense_latency.h:15:0)
+INFO: [HLS 214-186] Unrolling loop 'Product2' (firmware/nnet_utils/nnet_dense_latency.h:40:9) in function 'nnet::dense_latency<ap_fixed<8, 4, (ap_q_mode)5, (ap_o_mode)3, 0>, ap_fixed<8, 4, (ap_q_mode)5, (ap_o_mode)3, 0>, config2>' completely with a factor of 8 (firmware/nnet_utils/nnet_dense_latency.h:15:0)
+INFO: [HLS 214-178] Inlining function 'std::enable_if<!(std::is_same<ap_fixed<8, 4, (ap_q_mode)5, (ap_o_mode)3, 0>, ap_uint<1> >::value), ap_fixed<8, 4, (ap_q_mode)5, (ap_o_mode)3, 0> >::type nnet::cast<ap_fixed<8, 4, (ap_q_mode)5, (ap_o_mode)3, 0>, ap_fixed<8, 4, (ap_q_mode)5, (ap_o_mode)3, 0>, config2>(config2::accum_t)' into 'void nnet::dense_latency<ap_fixed<8, 4, (ap_q_mode)5, (ap_o_mode)3, 0>, ap_fixed<8, 4, (ap_q_mode)5, (ap_o_mode)3, 0>, config2>(ap_fixed<8, 4, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<8, 4, (ap_q_mode)5, (ap_o_mode)3, 0>*, config2::weight_t*, config2::bias_t*)' (firmware/nnet_utils/nnet_dense_latency.h:15:0)
+INFO: [HLS 214-178] Inlining function 'nnet::array<ap_fixed<8, 4, (ap_q_mode)5, (ap_o_mode)3, 0>, 8u>::operator[](unsigned long)' into 'void nnet::lif_neuron<nnet::array<ap_fixed<8, 4, (ap_q_mode)5, (ap_o_mode)3, 0>, 8u>, nnet::array<ap_fixed<8, 4, (ap_q_mode)5, (ap_o_mode)3, 0>, 8u>, config3>(hls::stream<nnet::array<ap_fixed<8, 4, (ap_q_mode)5, (ap_o_mode)3, 0>, 8u>, 0>&, hls::stream<nnet::array<ap_fixed<8, 4, (ap_q_mode)5, (ap_o_mode)3, 0>, 8u>, 0>&, config3::beta_t const*, config3::threshold_t const*)' (firmware/nnet_utils/nnet_snn_stream.h:134:0)
+INFO: [HLS 214-178] Inlining function 'std::enable_if<!(std::is_same<ap_fixed<8, 4, (ap_q_mode)5, (ap_o_mode)3, 0>, ap_uint<1> >::value), ap_fixed<8, 4, (ap_q_mode)5, (ap_o_mode)3, 0> >::type nnet::cast<ap_fixed<8, 4, (ap_q_mode)5, (ap_o_mode)3, 0>, ap_fixed<8, 4, (ap_q_mode)5, (ap_o_mode)3, 0>, config4>(config4::accum_t)' into 'void nnet::dense_latency<ap_fixed<8, 4, (ap_q_mode)5, (ap_o_mode)3, 0>, ap_fixed<8, 4, (ap_q_mode)5, (ap_o_mode)3, 0>, config4>(ap_fixed<8, 4, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<8, 4, (ap_q_mode)5, (ap_o_mode)3, 0>*, config4::weight_t*, config4::bias_t*)' (firmware/nnet_utils/nnet_dense_latency.h:15:0)
+INFO: [HLS 214-178] Inlining function 'nnet::array<ap_int<8>, 1u>::operator[](unsigned long)' into 'void nnet::zero_snn_pack<nnet::array<ap_int<8>, 1u> >(nnet::array<ap_int<8>, 1u>&)' (firmware/nnet_utils/nnet_snn_stream.h:10:0)
+INFO: [HLS 214-178] Inlining function 'nnet::array<ap_fixed<8, 4, (ap_q_mode)5, (ap_o_mode)3, 0>, 2u>::operator[](unsigned long)' into 'unsigned int nnet::update_snn_membrane_pack<nnet::array<ap_fixed<8, 4, (ap_q_mode)5, (ap_o_mode)3, 0>, 2u>, config5>(nnet::array<ap_fixed<8, 4, (ap_q_mode)5, (ap_o_mode)3, 0>, 2u>, config5::membrane_t*)' (firmware/nnet_utils/nnet_snn_stream.h:26:0)
+INFO: [HLS 214-178] Inlining function 'unsigned int nnet::update_snn_membrane_pack<nnet::array<ap_fixed<8, 4, (ap_q_mode)5, (ap_o_mode)3, 0>, 2u>, config5>(nnet::array<ap_fixed<8, 4, (ap_q_mode)5, (ap_o_mode)3, 0>, 2u>, config5::membrane_t*)' into 'nnet::array<ap_int<8>, 1u>::value_type nnet::snn_membrane_readout_value_pack<nnet::array<ap_fixed<8, 4, (ap_q_mode)5, (ap_o_mode)3, 0>, 2u>, nnet::array<ap_int<8>, 1u>, config5>(nnet::array<ap_fixed<8, 4, (ap_q_mode)5, (ap_o_mode)3, 0>, 2u>, config5::membrane_t*)' (firmware/nnet_utils/nnet_snn_stream.h:43:0)
+INFO: [HLS 214-178] Inlining function 'void nnet::reset_snn_membrane<config5>(config5::membrane_t*)' into 'void nnet::advance_snn_membrane_window<config5>(unsigned int&, config5::membrane_t*)' (firmware/nnet_utils/nnet_snn.h:165:0)
+INFO: [HLS 214-178] Inlining function 'void nnet::zero_snn_pack<nnet::array<ap_int<8>, 1u> >(nnet::array<ap_int<8>, 1u>&)' into 'void nnet::snn_readout<nnet::array<ap_fixed<8, 4, (ap_q_mode)5, (ap_o_mode)3, 0>, 2u>, nnet::array<ap_int<8>, 1u>, config5>(hls::stream<nnet::array<ap_fixed<8, 4, (ap_q_mode)5, (ap_o_mode)3, 0>, 2u>, 0>&, hls::stream<nnet::array<ap_int<8>, 1u>, 0>&)' (firmware/nnet_utils/nnet_snn_stream.h:183:0)
+INFO: [HLS 214-178] Inlining function 'nnet::array<ap_int<8>, 1u>::value_type nnet::snn_membrane_readout_value_pack<nnet::array<ap_fixed<8, 4, (ap_q_mode)5, (ap_o_mode)3, 0>, 2u>, nnet::array<ap_int<8>, 1u>, config5>(nnet::array<ap_fixed<8, 4, (ap_q_mode)5, (ap_o_mode)3, 0>, 2u>, config5::membrane_t*)' into 'void nnet::snn_readout<nnet::array<ap_fixed<8, 4, (ap_q_mode)5, (ap_o_mode)3, 0>, 2u>, nnet::array<ap_int<8>, 1u>, config5>(hls::stream<nnet::array<ap_fixed<8, 4, (ap_q_mode)5, (ap_o_mode)3, 0>, 2u>, 0>&, hls::stream<nnet::array<ap_int<8>, 1u>, 0>&)' (firmware/nnet_utils/nnet_snn_stream.h:183:0)
+INFO: [HLS 214-178] Inlining function 'nnet::array<ap_int<8>, 1u>::operator[](unsigned long)' into 'void nnet::snn_readout<nnet::array<ap_fixed<8, 4, (ap_q_mode)5, (ap_o_mode)3, 0>, 2u>, nnet::array<ap_int<8>, 1u>, config5>(hls::stream<nnet::array<ap_fixed<8, 4, (ap_q_mode)5, (ap_o_mode)3, 0>, 2u>, 0>&, hls::stream<nnet::array<ap_int<8>, 1u>, 0>&)' (firmware/nnet_utils/nnet_snn_stream.h:183:0)
+INFO: [HLS 214-178] Inlining function 'void nnet::advance_snn_membrane_window<config5>(unsigned int&, config5::membrane_t*)' into 'void nnet::snn_readout<nnet::array<ap_fixed<8, 4, (ap_q_mode)5, (ap_o_mode)3, 0>, 2u>, nnet::array<ap_int<8>, 1u>, config5>(hls::stream<nnet::array<ap_fixed<8, 4, (ap_q_mode)5, (ap_o_mode)3, 0>, 2u>, 0>&, hls::stream<nnet::array<ap_int<8>, 1u>, 0>&)' (firmware/nnet_utils/nnet_snn_stream.h:183:0)
+INFO: [HLS 214-248] Applying array_partition to 'b2': Complete partitioning on dimension 1. (firmware/weights/b2.h:12:0)
+INFO: [HLS 214-248] Applying array_partition to 'b4': Complete partitioning on dimension 1. (firmware/weights/b4.h:12:0)
+INFO: [HLS 214-248] Applying array_partition to '_ZZN4nnet11snn_readoutINS_5arrayI8ap_fixedILi8ELi4EL9ap_q_mode5EL9ap_o_mode3ELi0EELj2EEENS1_I6ap_intILi8EELj1EEE7config5EEvRN3hls6streamIT_Li0EEERNSC_IT0_Li0EEEE3mem': Complete partitioning on dimension 1. (firmware/nnet_utils/nnet_snn_stream.h:189:0)
+INFO: [HLS 214-248] Applying array_partition to '_ZZN4nnet10lif_neuronINS_5arrayI8ap_fixedILi8ELi4EL9ap_q_mode5EL9ap_o_mode3ELi0EELj8EEES6_7config3EEvRN3hls6streamIT_Li0EEERNS9_IT0_Li0EEEPKNT1_6beta_tEPKNSG_11threshold_tEE3mem': Complete partitioning on dimension 1. (firmware/nnet_utils/nnet_snn_stream.h:138:0)
+INFO: [HLS 214-248] Applying array_partition to 'data': Complete partitioning on dimension 1. (firmware/nnet_utils/nnet_dense_stream.h:87:30)
+INFO: [HLS 214-248] Applying array_partition to 'res': Complete partitioning on dimension 1. (firmware/nnet_utils/nnet_dense_stream.h:90:29)
+INFO: [HLS 214-241] Aggregating fifo (hls::stream) variable 'layer4_out' with compact=bit mode in 16-bits (firmware/test.cpp:38:24)
+INFO: [HLS 214-241] Aggregating fifo (hls::stream) variable 'layer3_out' with compact=bit mode in 64-bits (firmware/test.cpp:35:24)
+INFO: [HLS 214-241] Aggregating fifo (hls::stream) variable 'layer2_out' with compact=bit mode in 64-bits (firmware/test.cpp:32:24)
+INFO: [HLS 214-364] Automatically inlining function 'void nnet::dense_latency<ap_fixed<8, 4, (ap_q_mode)5, (ap_o_mode)3, 0>, ap_fixed<8, 4, (ap_q_mode)5, (ap_o_mode)3, 0>, config2>(ap_fixed<8, 4, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<8, 4, (ap_q_mode)5, (ap_o_mode)3, 0>*, config2::weight_t*, config2::bias_t*)' to improve effectiveness of pipeline pragma in function 'void nnet::dense_latency_wrapper<ap_fixed<8, 4, (ap_q_mode)5, (ap_o_mode)3, 0>, ap_fixed<8, 4, (ap_q_mode)5, (ap_o_mode)3, 0>, config2>(ap_fixed<8, 4, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<8, 4, (ap_q_mode)5, (ap_o_mode)3, 0>*, config2::weight_t*, config2::bias_t*)' (firmware/nnet_utils/nnet_dense_stream.h:17:2)
+INFO: [HLS 214-364] Automatically inlining function 'void nnet::dense_latency<ap_fixed<8, 4, (ap_q_mode)5, (ap_o_mode)3, 0>, ap_fixed<8, 4, (ap_q_mode)5, (ap_o_mode)3, 0>, config4>(ap_fixed<8, 4, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<8, 4, (ap_q_mode)5, (ap_o_mode)3, 0>*, config4::weight_t*, config4::bias_t*)' to improve effectiveness of pipeline pragma in function 'void nnet::dense_latency_wrapper<ap_fixed<8, 4, (ap_q_mode)5, (ap_o_mode)3, 0>, ap_fixed<8, 4, (ap_q_mode)5, (ap_o_mode)3, 0>, config4>(ap_fixed<8, 4, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<8, 4, (ap_q_mode)5, (ap_o_mode)3, 0>*, config4::weight_t*, config4::bias_t*)' (firmware/nnet_utils/nnet_dense_stream.h:17:2)
+INFO: [HLS 200-111] Finished Compiling Optimization and Transform: CPU user time: 2.34 seconds. CPU system time: 0.55 seconds. Elapsed time: 7.15 seconds; current allocated memory: 341.793 MB.
+INFO: [HLS 200-111] Finished Checking Pragmas: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0 seconds; current allocated memory: 341.793 MB.
+INFO: [HLS 200-10] Starting code transformations ...
+INFO: [HLS 200-111] Finished Standard Transforms: CPU user time: 0.01 seconds. CPU system time: 0 seconds. Elapsed time: 0.02 seconds; current allocated memory: 343.152 MB.
+INFO: [HLS 200-10] Checking synthesizability ...
+INFO: [HLS 200-111] Finished Checking Synthesizability: CPU user time: 0.02 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.03 seconds; current allocated memory: 345.492 MB.
+INFO: [XFORM 203-712] Applying dataflow to function 'test' (firmware/test.cpp:8), detected/extracted 4 process function(s): 
+	 'nnet::dense<nnet::array<ap_fixed<8, 4, (ap_q_mode)5, (ap_o_mode)3, 0>, 2u>, nnet::array<ap_fixed<8, 4, (ap_q_mode)5, (ap_o_mode)3, 0>, 8u>, config2>'
+	 'nnet::lif_neuron<nnet::array<ap_fixed<8, 4, (ap_q_mode)5, (ap_o_mode)3, 0>, 8u>, nnet::array<ap_fixed<8, 4, (ap_q_mode)5, (ap_o_mode)3, 0>, 8u>, config3>'
+	 'nnet::dense<nnet::array<ap_fixed<8, 4, (ap_q_mode)5, (ap_o_mode)3, 0>, 8u>, nnet::array<ap_fixed<8, 4, (ap_q_mode)5, (ap_o_mode)3, 0>, 2u>, config4>'
+	 'nnet::snn_readout<nnet::array<ap_fixed<8, 4, (ap_q_mode)5, (ap_o_mode)3, 0>, 2u>, nnet::array<ap_int<8>, 1u>, config5>'.
+INFO: [XFORM 203-11] Balancing expressions in function 'nnet::dense_latency_wrapper<ap_fixed<8, 4, (ap_q_mode)5, (ap_o_mode)3, 0>, ap_fixed<8, 4, (ap_q_mode)5, (ap_o_mode)3, 0>, config4>' (firmware/nnet_utils/nnet_dense_stream.h:18:1)...14 expression(s) balanced.
+INFO: [HLS 200-111] Finished Loop, function and other optimizations: CPU user time: 0.07 seconds. CPU system time: 0 seconds. Elapsed time: 0.07 seconds; current allocated memory: 368.965 MB.
+INFO: [HLS 200-111] Finished Architecture Synthesis: CPU user time: 0.06 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.06 seconds; current allocated memory: 419.219 MB.
+INFO: [HLS 200-10] Starting hardware synthesis ...
+INFO: [HLS 200-10] Synthesizing 'test' ...
+WARNING: [SYN 201-103] Legalizing function name 'dense_latency_wrapper<ap_fixed<8, 4, 5, 3, 0>, ap_fixed<8, 4, 5, 3, 0>, config2>' to 'dense_latency_wrapper_ap_fixed_8_4_5_3_0_ap_fixed_8_4_5_3_0_config2_s'.
+WARNING: [SYN 201-103] Legalizing function name 'dense<array<ap_fixed,2u>,array<ap_fixed<8,4,5,3,0>,8u>,config2>' to 'dense_array_ap_fixed_2u_array_ap_fixed_8_4_5_3_0_8u_config2_s'.
+WARNING: [SYN 201-103] Legalizing function name 'lif_neuron<array<ap_fixed,8u>,array<ap_fixed<8,4,5,3,0>,8u>,config3>' to 'lif_neuron_array_ap_fixed_8u_array_ap_fixed_8_4_5_3_0_8u_config3_s'.
+WARNING: [SYN 201-103] Legalizing function name 'dense_latency_wrapper<ap_fixed<8, 4, 5, 3, 0>, ap_fixed<8, 4, 5, 3, 0>, config4>' to 'dense_latency_wrapper_ap_fixed_8_4_5_3_0_ap_fixed_8_4_5_3_0_config4_s'.
+WARNING: [SYN 201-103] Legalizing function name 'dense<array<ap_fixed,8u>,array<ap_fixed<8,4,5,3,0>,2u>,config4>' to 'dense_array_ap_fixed_8u_array_ap_fixed_8_4_5_3_0_2u_config4_s'.
+WARNING: [SYN 201-103] Legalizing function name 'snn_readout<array<ap_fixed<8, 4, 5, 3, 0>, 2u>, array<ap_int<8>, 1u>, config5>' to 'snn_readout_array_ap_fixed_8_4_5_3_0_2u_array_ap_int_8_1u_config5_s'.
+WARNING: [SYN 201-223] Checking resource limit in 'dense_latency_wrapper<ap_fixed<8, 4, 5, 3, 0>, ap_fixed<8, 4, 5, 3, 0>, config4>': cannot find any operation of 'mul'.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'dense_latency_wrapper_ap_fixed_8_4_5_3_0_ap_fixed_8_4_5_3_0_config2_s' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining function 'dense_latency_wrapper<ap_fixed<8, 4, 5, 3, 0>, ap_fixed<8, 4, 5, 3, 0>, config2>'.
+INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 1, function 'dense_latency_wrapper<ap_fixed<8, 4, 5, 3, 0>, ap_fixed<8, 4, 5, 3, 0>, config2>'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.06 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.08 seconds; current allocated memory: 419.219 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Starting global binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.02 seconds. CPU system time: 0 seconds. Elapsed time: 0.02 seconds; current allocated memory: 419.219 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'dense_array_ap_fixed_2u_array_ap_fixed_8_4_5_3_0_8u_config2_s' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.02 seconds. CPU system time: 0 seconds. Elapsed time: 0.02 seconds; current allocated memory: 420.066 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.02 seconds. CPU system time: 0 seconds. Elapsed time: 0.02 seconds; current allocated memory: 420.066 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'lif_neuron_array_ap_fixed_8u_array_ap_fixed_8_4_5_3_0_8u_config3_s' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining function 'lif_neuron<array<ap_fixed,8u>,array<ap_fixed<8,4,5,3,0>,8u>,config3>'.
+INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 2, function 'lif_neuron<array<ap_fixed,8u>,array<ap_fixed<8,4,5,3,0>,8u>,config3>'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.05 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.06 seconds; current allocated memory: 420.496 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.02 seconds. CPU system time: 0 seconds. Elapsed time: 0.03 seconds; current allocated memory: 420.496 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'dense_latency_wrapper_ap_fixed_8_4_5_3_0_ap_fixed_8_4_5_3_0_config4_s' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining function 'dense_latency_wrapper<ap_fixed<8, 4, 5, 3, 0>, ap_fixed<8, 4, 5, 3, 0>, config4>'.
+INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 1, function 'dense_latency_wrapper<ap_fixed<8, 4, 5, 3, 0>, ap_fixed<8, 4, 5, 3, 0>, config4>'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.05 seconds. CPU system time: 0 seconds. Elapsed time: 0.05 seconds; current allocated memory: 420.660 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.03 seconds. CPU system time: 0 seconds. Elapsed time: 0.03 seconds; current allocated memory: 420.895 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'dense_array_ap_fixed_8u_array_ap_fixed_8_4_5_3_0_2u_config4_s' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.02 seconds. CPU system time: 0 seconds. Elapsed time: 0.02 seconds; current allocated memory: 421.848 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.01 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.02 seconds; current allocated memory: 421.848 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'snn_readout_array_ap_fixed_8_4_5_3_0_2u_array_ap_int_8_1u_config5_s' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining function 'snn_readout<array<ap_fixed<8, 4, 5, 3, 0>, 2u>, array<ap_int<8>, 1u>, config5>'.
+INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 2, function 'snn_readout<array<ap_fixed<8, 4, 5, 3, 0>, 2u>, array<ap_int<8>, 1u>, config5>'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.03 seconds. CPU system time: 0 seconds. Elapsed time: 0.04 seconds; current allocated memory: 422.281 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.01 seconds. CPU system time: 0 seconds. Elapsed time: 0.01 seconds; current allocated memory: 422.281 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'test' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-11] Finished scheduling.
+WARNING: [HLS 200-1018] Consider increasing the depth of FIFO layer2_out (from dense_array_ap_fixed_2u_array_ap_fixed_8_4_5_3_0_8u_config2_U0 to lif_neuron_array_ap_fixed_8u_array_ap_fixed_8_4_5_3_0_8u_config3_U0) to 2 to improve performance and/or avoid deadlocks.
+WARNING: [HLS 200-1018] Consider increasing the depth of FIFO layer3_out (from lif_neuron_array_ap_fixed_8u_array_ap_fixed_8_4_5_3_0_8u_config3_U0 to dense_array_ap_fixed_8u_array_ap_fixed_8_4_5_3_0_2u_config4_U0) to 2 to improve performance and/or avoid deadlocks.
+WARNING: [HLS 200-1018] Consider increasing the depth of FIFO layer4_out (from dense_array_ap_fixed_8u_array_ap_fixed_8_4_5_3_0_2u_config4_U0 to snn_readout_array_ap_fixed_8_4_5_3_0_2u_array_ap_int_8_1u_config5_U0) to 2 to improve performance and/or avoid deadlocks.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.02 seconds. CPU system time: 0 seconds. Elapsed time: 0.02 seconds; current allocated memory: 422.492 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.02 seconds. CPU system time: 0 seconds. Elapsed time: 0.02 seconds; current allocated memory: 422.492 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'dense_latency_wrapper_ap_fixed_8_4_5_3_0_ap_fixed_8_4_5_3_0_config2_s' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [RTGEN 206-100] Generating core module 'mul_8s_5s_12_1_1': 1 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'dense_latency_wrapper_ap_fixed_8_4_5_3_0_ap_fixed_8_4_5_3_0_config2_s'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.03 seconds. CPU system time: 0 seconds. Elapsed time: 0.04 seconds; current allocated memory: 422.543 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'dense_array_ap_fixed_2u_array_ap_fixed_8_4_5_3_0_8u_config2_s' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [RTGEN 206-100] Finished creating RTL model for 'dense_array_ap_fixed_2u_array_ap_fixed_8_4_5_3_0_8u_config2_s'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.04 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.05 seconds; current allocated memory: 424.133 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'lif_neuron_array_ap_fixed_8u_array_ap_fixed_8_4_5_3_0_8u_config3_s' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+WARNING: [RTGEN 206-101] Register 'void_lif_neuron_stream_stream_beta_t_const_threshold_t_const_mem_7' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'void_lif_neuron_stream_stream_beta_t_const_threshold_t_const_mem_6' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'void_lif_neuron_stream_stream_beta_t_const_threshold_t_const_mem_5' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'void_lif_neuron_stream_stream_beta_t_const_threshold_t_const_mem_4' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'void_lif_neuron_stream_stream_beta_t_const_threshold_t_const_mem_3' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'void_lif_neuron_stream_stream_beta_t_const_threshold_t_const_mem_2' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'void_lif_neuron_stream_stream_beta_t_const_threshold_t_const_mem_1' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'void_lif_neuron_stream_stream_beta_t_const_threshold_t_const_mem' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'ts_1' is power-on initialization.
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'lif_neuron_array_ap_fixed_8u_array_ap_fixed_8_4_5_3_0_8u_config3_s' pipeline 'lif_neuron<array<ap_fixed,8u>,array<ap_fixed<8,4,5,3,0>,8u>,config3>' pipeline type 'function pipeline'
+INFO: [RTGEN 206-100] Generating core module 'mul_8s_5ns_12_1_1': 8 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'lif_neuron_array_ap_fixed_8u_array_ap_fixed_8_4_5_3_0_8u_config3_s'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.07 seconds. CPU system time: 0 seconds. Elapsed time: 0.08 seconds; current allocated memory: 425.566 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'dense_latency_wrapper_ap_fixed_8_4_5_3_0_ap_fixed_8_4_5_3_0_config4_s' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [RTGEN 206-100] Finished creating RTL model for 'dense_latency_wrapper_ap_fixed_8_4_5_3_0_ap_fixed_8_4_5_3_0_config4_s'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.06 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.07 seconds; current allocated memory: 428.035 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'dense_array_ap_fixed_8u_array_ap_fixed_8_4_5_3_0_2u_config4_s' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [RTGEN 206-100] Finished creating RTL model for 'dense_array_ap_fixed_8u_array_ap_fixed_8_4_5_3_0_2u_config4_s'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.05 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.06 seconds; current allocated memory: 429.957 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'snn_readout_array_ap_fixed_8_4_5_3_0_2u_array_ap_int_8_1u_config5_s' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+WARNING: [RTGEN 206-101] Register 'void_snn_readout_stream_array_0_stream_array_ap_int_8_1u_0_mem_1' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'void_snn_readout_stream_array_0_stream_array_ap_int_8_1u_0_mem' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'ts' is power-on initialization.
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'snn_readout_array_ap_fixed_8_4_5_3_0_2u_array_ap_int_8_1u_config5_s' pipeline 'snn_readout<array<ap_fixed<8, 4, 5, 3, 0>, 2u>, array<ap_int<8>, 1u>, config5>' pipeline type 'function pipeline'
+INFO: [RTGEN 206-100] Finished creating RTL model for 'snn_readout_array_ap_fixed_8_4_5_3_0_2u_array_ap_int_8_1u_config5_s'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.05 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.05 seconds; current allocated memory: 430.789 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'test' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+WARNING: [RTGEN 206-101] Design contains AXI ports. Reset is fixed to synchronous and active low.
+INFO: [RTGEN 206-500] Setting interface mode on port 'test/x_t' to 'axis' (register, both mode).
+INFO: [RTGEN 206-500] Setting interface mode on port 'test/layer5_out' to 'axis' (register, both mode).
+INFO: [RTGEN 206-500] Setting interface mode on function 'test' to 'ap_ctrl_hs'.
+INFO: [RTGEN 206-100] Finished creating RTL model for 'test'.
+INFO: [RTMG 210-285] Implementing FIFO 'layer2_out_U(test_fifo_w64_d1_S)' using Shift Registers.
+INFO: [RTMG 210-285] Implementing FIFO 'layer3_out_U(test_fifo_w64_d1_S)' using Shift Registers.
+INFO: [RTMG 210-285] Implementing FIFO 'layer4_out_U(test_fifo_w16_d1_S)' using Shift Registers.
+INFO: [RTMG 210-285] Implementing FIFO 'start_for_lif_neuron_array_ap_fixed_8u_array_ap_fixed_8_4_5_3_0_8u_config3_U0_U(test_start_for_lif_neuron_array_ap_fixed_8u_array_ap_fixed_8_4_5_3_0_8u_config3_U0)' using Shift Registers.
+INFO: [RTMG 210-285] Implementing FIFO 'start_for_dense_array_ap_fixed_8u_array_ap_fixed_8_4_5_3_0_2u_config4_U0_U(test_start_for_dense_array_ap_fixed_8u_array_ap_fixed_8_4_5_3_0_2u_config4_U0)' using Shift Registers.
+INFO: [RTMG 210-285] Implementing FIFO 'start_for_snn_readout_array_ap_fixed_8_4_5_3_0_2u_array_ap_int_8_1u_config5_U0_U(test_start_for_snn_readout_array_ap_fixed_8_4_5_3_0_2u_array_ap_int_8_1u_config5_U0)' using Shift Registers.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.05 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.07 seconds; current allocated memory: 431.949 MB.
+INFO: [HLS 200-111] Finished Generating all RTL models: CPU user time: 0.14 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.16 seconds; current allocated memory: 434.336 MB.
+INFO: [HLS 200-111] Finished Updating report files: CPU user time: 0.26 seconds. CPU system time: 0.03 seconds. Elapsed time: 0.28 seconds; current allocated memory: 439.734 MB.
+INFO: [VHDL 208-304] Generating VHDL RTL for test.
+INFO: [VLOG 209-307] Generating Verilog RTL for test.
+INFO: [HLS 200-789] **** Estimated Fmax: 251.00 MHz
+INFO: [HLS 200-2161] Finished Command csynth_design Elapsed time: 00:00:13; Allocated memory: 113.883 MB.
+***** C/RTL SYNTHESIS COMPLETED IN 0h0m13s *****
+***** C/RTL SIMULATION *****
+INFO: [HLS 200-1510] Running: add_files -tb test_test.cpp -cflags -std=c++0x -DRTL_SIM 
+INFO: [HLS 200-10] Adding test bench file 'test_test.cpp' to the project
+INFO: [HLS 200-1510] Running: cosim_design -trace_level all -setup 
+INFO: [COSIM 212-47] Using XSIM for RTL simulation.
+INFO: [COSIM 212-14] Instrumenting C test bench ...
+   Build using "/tools/Xilinx/Vitis_HLS/2024.1/vcxx/libexec/clang++"
+   Compiling apatb_test.cpp
+   Compiling apatb_test_util.cpp
+   Compiling test.cpp_pre.cpp.tb.cpp
+   Compiling test_test.cpp_pre.cpp.tb.cpp
+   Compiling apatb_test_ir.ll
+   Generating cosim.tv.exe
+INFO: [COSIM 212-302] Starting C TB testing ... 
+INFO: Unable to open input/predictions file, using default input.
+0 
+1 
+0 
+0 
+0 
+INFO: Saved inference results to file: tb_data/rtl_cosim_results.log
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1
+INFO: [COSIM 212-333] Generating C post check test bench ...
+INFO: [COSIM 212-12] Generating RTL test bench ...
+INFO: [COSIM 212-1] *** C/RTL co-simulation file generation completed. ***
+INFO: [HLS 200-2161] Finished Command cosim_design Elapsed time: 00:00:11; Allocated memory: 11.602 MB.
+INFO: [HLS 200-1510] Running: source /home/b/Physics/hls4ml/examples/snn_example/test/project.tcl
+INFO: [HLS 200-1510] Running: source run_sim.tcl
+INFO: [HLS 200-1510] Running: source check_sim.tcl
+INFO: [HLS 200-1510] Running: source dataflow_monitor_API.tcl
+INFO: [COSIM 212-302] Starting C TB testing ...  
+INFO: Unable to open input/predictions file, using default input.
+0 
+1 
+0 
+0 
+0 
+INFO: Saved inference results to file: tb_data/rtl_cosim_results.log
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1
+INFO: [COSIM 212-323] Starting verilog simulation...
+INFO: [COSIM 212-15] Starting XSIM ...
+Vivado Simulator v2024.1
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: /tools/Xilinx/Vivado/2024.1/bin/unwrapped/lnx64.o/xelab xil_defaultlib.apatb_test_top glbl -Oenable_linking_all_libraries -prj test.prj -L smartconnect_v1_0 -L axi_protocol_checker_v1_1_12 -L axi_protocol_checker_v1_1_13 -L axis_protocol_checker_v1_1_11 -L axis_protocol_checker_v1_1_12 -L xil_defaultlib -L unisims_ver -L xpm -L floating_point_v7_0_23 -L floating_point_v7_1_18 --lib ieee_proposed=./ieee_proposed -s test -debug all 
+Multi-threading is on. Using 14 slave threads.
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/b/Physics/hls4ml/examples/snn_example/test/test_prj/solution1/sim/verilog/glbl.v" into library work
+INFO: [VRFC 10-311] analyzing module glbl
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/b/Physics/hls4ml/examples/snn_example/test/test_prj/solution1/sim/verilog/test.autotb.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module apatb_test_top
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/b/Physics/hls4ml/examples/snn_example/test/test_prj/solution1/sim/verilog/AESL_fifo.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module fifo
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/b/Physics/hls4ml/examples/snn_example/test/test_prj/solution1/sim/verilog/AESL_axi_s_x_t.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module AESL_axi_s_x_t
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/b/Physics/hls4ml/examples/snn_example/test/test_prj/solution1/sim/verilog/AESL_axi_s_layer5_out.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module AESL_axi_s_layer5_out
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/b/Physics/hls4ml/examples/snn_example/test/test_prj/solution1/sim/verilog/AESL_deadlock_detection_unit.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module AESL_deadlock_detect_unit
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/b/Physics/hls4ml/examples/snn_example/test/test_prj/solution1/sim/verilog/AESL_deadlock_report_unit.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module AESL_deadlock_report_unit
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/b/Physics/hls4ml/examples/snn_example/test/test_prj/solution1/sim/verilog/AESL_deadlock_detector.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module AESL_deadlock_detector
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/b/Physics/hls4ml/examples/snn_example/test/test_prj/solution1/sim/verilog/AESL_deadlock_kernel_monitor_top.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module AESL_deadlock_kernel_monitor_top
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/b/Physics/hls4ml/examples/snn_example/test/test_prj/solution1/sim/verilog/AESL_deadlock_idx0_monitor.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module AESL_deadlock_idx0_monitor
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/b/Physics/hls4ml/examples/snn_example/test/test_prj/solution1/sim/verilog/test_dense_latency_wrapper_ap_fixed_8_4_5_3_0_ap_fixed_8_4_5_3_0_config2_s.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module test_dense_latency_wrapper_ap_fixed_8_4_5_3_0_ap_fixed_8_4_5_3_0_config2_s
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/b/Physics/hls4ml/examples/snn_example/test/test_prj/solution1/sim/verilog/test_dense_array_ap_fixed_2u_array_ap_fixed_8_4_5_3_0_8u_config2_s.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module test_dense_array_ap_fixed_2u_array_ap_fixed_8_4_5_3_0_8u_config2_s
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/b/Physics/hls4ml/examples/snn_example/test/test_prj/solution1/sim/verilog/test_lif_neuron_array_ap_fixed_8u_array_ap_fixed_8_4_5_3_0_8u_config3_s.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module test_lif_neuron_array_ap_fixed_8u_array_ap_fixed_8_4_5_3_0_8u_config3_s
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/b/Physics/hls4ml/examples/snn_example/test/test_prj/solution1/sim/verilog/test_dense_latency_wrapper_ap_fixed_8_4_5_3_0_ap_fixed_8_4_5_3_0_config4_s.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module test_dense_latency_wrapper_ap_fixed_8_4_5_3_0_ap_fixed_8_4_5_3_0_config4_s
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/b/Physics/hls4ml/examples/snn_example/test/test_prj/solution1/sim/verilog/test_dense_array_ap_fixed_8u_array_ap_fixed_8_4_5_3_0_2u_config4_s.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module test_dense_array_ap_fixed_8u_array_ap_fixed_8_4_5_3_0_2u_config4_s
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/b/Physics/hls4ml/examples/snn_example/test/test_prj/solution1/sim/verilog/test_snn_readout_array_ap_fixed_8_4_5_3_0_2u_array_ap_int_8_1u_config5_s.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module test_snn_readout_array_ap_fixed_8_4_5_3_0_2u_array_ap_int_8_1u_config5_s
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/b/Physics/hls4ml/examples/snn_example/test/test_prj/solution1/sim/verilog/test.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module test
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/b/Physics/hls4ml/examples/snn_example/test/test_prj/solution1/sim/verilog/test_mul_8s_5s_12_1_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module test_mul_8s_5s_12_1_1
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/b/Physics/hls4ml/examples/snn_example/test/test_prj/solution1/sim/verilog/test_regslice_both.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module test_regslice_both
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/b/Physics/hls4ml/examples/snn_example/test/test_prj/solution1/sim/verilog/test_mul_8s_5ns_12_1_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module test_mul_8s_5ns_12_1_1
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/b/Physics/hls4ml/examples/snn_example/test/test_prj/solution1/sim/verilog/test_fifo_w64_d1_S.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module test_fifo_w64_d1_S
+INFO: [VRFC 10-311] analyzing module test_fifo_w64_d1_S_ShiftReg
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/b/Physics/hls4ml/examples/snn_example/test/test_prj/solution1/sim/verilog/test_fifo_w16_d1_S.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module test_fifo_w16_d1_S
+INFO: [VRFC 10-311] analyzing module test_fifo_w16_d1_S_ShiftReg
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/b/Physics/hls4ml/examples/snn_example/test/test_prj/solution1/sim/verilog/test_start_for_lif_neuron_array_ap_fixed_8u_array_ap_fixed_8_4_5_3_0_8u_config3_U0.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module test_start_for_lif_neuron_array_ap_fixed_8u_array_ap_fixed_8_4_5_3_0_8u_config3_U0
+INFO: [VRFC 10-311] analyzing module test_start_for_lif_neuron_array_ap_fixed_8u_array_ap_fixed_8_4_5_3_0_8u_config3_U0_ShiftReg
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/b/Physics/hls4ml/examples/snn_example/test/test_prj/solution1/sim/verilog/test_start_for_dense_array_ap_fixed_8u_array_ap_fixed_8_4_5_3_0_2u_config4_U0.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module test_start_for_dense_array_ap_fixed_8u_array_ap_fixed_8_4_5_3_0_2u_config4_U0
+INFO: [VRFC 10-311] analyzing module test_start_for_dense_array_ap_fixed_8u_array_ap_fixed_8_4_5_3_0_2u_config4_U0_ShiftReg
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/b/Physics/hls4ml/examples/snn_example/test/test_prj/solution1/sim/verilog/test_start_for_snn_readout_array_ap_fixed_8_4_5_3_0_2u_array_ap_int_8_1u_config5_U0.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module test_start_for_snn_readout_array_ap_fixed_8_4_5_3_0_2u_array_ap_int_8_1u_config5_U0
+INFO: [VRFC 10-311] analyzing module test_start_for_snn_readout_array_ap_fixed_8_4_5_3_0_2u_array_ap_int_8_1u_config5_U0_ShiftReg
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/b/Physics/hls4ml/examples/snn_example/test/test_prj/solution1/sim/verilog/dataflow_monitor.sv" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module dataflow_monitor
+Starting static elaboration
+Pass Through NonSizing Optimizer
+Completed static elaboration
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling package xil_defaultlib.$unit_dataflow_monitor_sv
+Compiling module xil_defaultlib.test_mul_8s_5s_12_1_1(NUM_STAGE=...
+Compiling module xil_defaultlib.test_dense_latency_wrapper_ap_fi...
+Compiling module xil_defaultlib.test_regslice_both(DataWidth=16)
+Compiling module xil_defaultlib.test_dense_array_ap_fixed_2u_arr...
+Compiling module xil_defaultlib.test_mul_8s_5ns_12_1_1(NUM_STAGE...
+Compiling module xil_defaultlib.test_lif_neuron_array_ap_fixed_8...
+Compiling module xil_defaultlib.test_dense_latency_wrapper_ap_fi...
+Compiling module xil_defaultlib.test_dense_array_ap_fixed_8u_arr...
+Compiling module xil_defaultlib.test_regslice_both
+Compiling module xil_defaultlib.test_snn_readout_array_ap_fixed_...
+Compiling module xil_defaultlib.test_fifo_w64_d1_S_ShiftReg
+Compiling module xil_defaultlib.test_fifo_w64_d1_S_default
+Compiling module xil_defaultlib.test_fifo_w16_d1_S_ShiftReg
+Compiling module xil_defaultlib.test_fifo_w16_d1_S_default
+Compiling module xil_defaultlib.test_start_for_lif_neuron_array_...
+Compiling module xil_defaultlib.test_start_for_lif_neuron_array_...
+Compiling module xil_defaultlib.test_start_for_dense_array_ap_fi...
+Compiling module xil_defaultlib.test_start_for_dense_array_ap_fi...
+Compiling module xil_defaultlib.test_start_for_snn_readout_array...
+Compiling module xil_defaultlib.test_start_for_snn_readout_array...
+Compiling module xil_defaultlib.test
+Compiling module xil_defaultlib.fifo(DEPTH=2,WIDTH=16)
+Compiling module xil_defaultlib.AESL_axi_s_x_t
+Compiling module xil_defaultlib.fifo(DEPTH=2)
+Compiling module xil_defaultlib.AESL_axi_s_layer5_out
+Compiling module xil_defaultlib.AESL_deadlock_detect_unit(IN_CHA...
+Compiling module xil_defaultlib.AESL_deadlock_detect_unit(PROC_I...
+Compiling module xil_defaultlib.AESL_deadlock_detect_unit(PROC_I...
+Compiling module xil_defaultlib.AESL_deadlock_detect_unit(PROC_I...
+Compiling module xil_defaultlib.AESL_deadlock_report_unit_defaul...
+Compiling module xil_defaultlib.AESL_deadlock_detector_2
+Compiling module xil_defaultlib.AESL_deadlock_idx0_monitor
+Compiling module xil_defaultlib.AESL_deadlock_kernel_monitor_top...
+Compiling module xil_defaultlib.df_fifo_intf_default
+Compiling module xil_defaultlib.df_process_intf_default
+Compiling module xil_defaultlib.nodf_module_intf_default
+Compiling module xil_defaultlib.dataflow_monitor_1
+Compiling module xil_defaultlib.apatb_test_top
+Compiling module work.glbl
+Built simulation snapshot test
+
+****** xsim v2024.1 (64-bit)
+  **** SW Build 5076996 on Wed May 22 18:36:09 MDT 2024
+  **** IP Build 5075265 on Wed May 22 21:45:21 MDT 2024
+  **** SharedData Build 5076995 on Wed May 22 18:29:18 MDT 2024
+  **** Start of session at: Mon Jun  8 17:18:41 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/test/xsim_script.tcl
+# xsim {test} -view {{test_dataflow_ana.wcfg}} -tclbatch {test.tcl} -protoinst {test.protoinst}
+INFO: [Wavedata 42-565] Reading protoinst file test.protoinst
+INFO: [Wavedata 42-564]   Found protocol instance at /apatb_test_top/AESL_inst_test//AESL_inst_test_activity
+INFO: [Wavedata 42-564]   Found protocol instance at /apatb_test_top/AESL_inst_test/dense_array_ap_fixed_2u_array_ap_fixed_8_4_5_3_0_8u_config2_U0/dense_array_ap_fixed_2u_array_ap_fixed_8_4_5_3_0_8u_config2_U0_activity
+INFO: [Wavedata 42-564]   Found protocol instance at /apatb_test_top/AESL_inst_test/dense_array_ap_fixed_8u_array_ap_fixed_8_4_5_3_0_2u_config4_U0/dense_array_ap_fixed_8u_array_ap_fixed_8_4_5_3_0_2u_config4_U0_activity
+INFO: [Wavedata 42-564]   Found protocol instance at /apatb_test_top/AESL_inst_test/lif_neuron_array_ap_fixed_8u_array_ap_fixed_8_4_5_3_0_8u_config3_U0/lif_neuron_array_ap_fixed_8u_array_ap_fixed_8_4_5_3_0_8u_config3_U0_activity
+INFO: [Wavedata 42-564]   Found protocol instance at /apatb_test_top/AESL_inst_test/snn_readout_array_ap_fixed_8_4_5_3_0_2u_array_ap_int_8_1u_config5_U0/snn_readout_array_ap_fixed_8_4_5_3_0_2u_array_ap_int_8_1u_config5_U0_activity
+Time resolution is 1 ps
+open_wave_config test_dataflow_ana.wcfg
+source test.tcl
+## set designtopgroup [add_wave_group "Design Top Signals"]
+## set coutputgroup [add_wave_group "C Outputs" -into $designtopgroup]
+## set return_group [add_wave_group return(axis) -into $coutputgroup]
+## add_wave /apatb_test_top/AESL_inst_test/layer5_out_TREADY -into $return_group -color #ffff00 -radix hex
+## add_wave /apatb_test_top/AESL_inst_test/layer5_out_TVALID -into $return_group -color #ffff00 -radix hex
+## add_wave /apatb_test_top/AESL_inst_test/layer5_out_TDATA -into $return_group -radix hex
+## set cinputgroup [add_wave_group "C Inputs" -into $designtopgroup]
+## set return_group [add_wave_group return(axis) -into $cinputgroup]
+## add_wave /apatb_test_top/AESL_inst_test/x_t_TREADY -into $return_group -color #ffff00 -radix hex
+## add_wave /apatb_test_top/AESL_inst_test/x_t_TVALID -into $return_group -color #ffff00 -radix hex
+## add_wave /apatb_test_top/AESL_inst_test/x_t_TDATA -into $return_group -radix hex
+## set blocksiggroup [add_wave_group "Block-level IO Handshake" -into $designtopgroup]
+## add_wave /apatb_test_top/AESL_inst_test/ap_start -into $blocksiggroup
+## add_wave /apatb_test_top/AESL_inst_test/ap_done -into $blocksiggroup
+## add_wave /apatb_test_top/AESL_inst_test/ap_ready -into $blocksiggroup
+## add_wave /apatb_test_top/AESL_inst_test/ap_idle -into $blocksiggroup
+## set resetgroup [add_wave_group "Reset" -into $designtopgroup]
+## add_wave /apatb_test_top/AESL_inst_test/ap_rst_n -into $resetgroup
+## set clockgroup [add_wave_group "Clock" -into $designtopgroup]
+## add_wave /apatb_test_top/AESL_inst_test/ap_clk -into $clockgroup
+## set testbenchgroup [add_wave_group "Test Bench Signals"]
+## set tbinternalsiggroup [add_wave_group "Internal Signals" -into $testbenchgroup]
+## set tb_simstatus_group [add_wave_group "Simulation Status" -into $tbinternalsiggroup]
+## set tb_portdepth_group [add_wave_group "Port Depth" -into $tbinternalsiggroup]
+## add_wave /apatb_test_top/AUTOTB_TRANSACTION_NUM -into $tb_simstatus_group -radix hex
+## add_wave /apatb_test_top/ready_cnt -into $tb_simstatus_group -radix hex
+## add_wave /apatb_test_top/done_cnt -into $tb_simstatus_group -radix hex
+## add_wave /apatb_test_top/LENGTH_layer5_out -into $tb_portdepth_group -radix hex
+## add_wave /apatb_test_top/LENGTH_x_t -into $tb_portdepth_group -radix hex
+## set tbcoutputgroup [add_wave_group "C Outputs" -into $testbenchgroup]
+## set tb_return_group [add_wave_group return(axis) -into $tbcoutputgroup]
+## add_wave /apatb_test_top/layer5_out_TREADY -into $tb_return_group -color #ffff00 -radix hex
+## add_wave /apatb_test_top/layer5_out_TVALID -into $tb_return_group -color #ffff00 -radix hex
+## add_wave /apatb_test_top/layer5_out_TDATA -into $tb_return_group -radix hex
+## set tbcinputgroup [add_wave_group "C Inputs" -into $testbenchgroup]
+## set tb_return_group [add_wave_group return(axis) -into $tbcinputgroup]
+## add_wave /apatb_test_top/x_t_TREADY -into $tb_return_group -color #ffff00 -radix hex
+## add_wave /apatb_test_top/x_t_TVALID -into $tb_return_group -color #ffff00 -radix hex
+## add_wave /apatb_test_top/x_t_TDATA -into $tb_return_group -radix hex
+## save_wave_config test.wcfg
+## run all
+////////////////////////////////////////////////////////////////////////////////////
+// Inter-Transaction Progress: Completed Transaction / Total Transaction
+// Intra-Transaction Progress: Measured Latency / Latency Estimation * 100%
+//
+// RTL Simulation : "Inter-Transaction Progress" ["Intra-Transaction Progress"] @ "Simulation Time"
+////////////////////////////////////////////////////////////////////////////////////
+// RTL Simulation : 0 / 5 [0.00%] @ "113000"
+// RTL Simulation : 1 / 5 [112.50%] @ "183000"
+// RTL Simulation : 2 / 5 [125.00%] @ "198000"
+// RTL Simulation : 3 / 5 [137.50%] @ "213000"
+// RTL Simulation : 4 / 5 [125.00%] @ "228000"
+// RTL Simulation : 5 / 5 [100.00%] @ "233000"
+////////////////////////////////////////////////////////////////////////////////////
+$finish called at time : 262500 ps : File "/home/b/Physics/hls4ml/examples/snn_example/test/test_prj/solution1/sim/verilog/test.autotb.v" Line 249
+## quit
+INFO: [Common 17-206] Exiting xsim at Mon Jun  8 17:18:44 2026...
+WARNING: [HLS 200-2011] Cannot find the 'zip' utility on this system. This is required for cosimulation.
+INFO: [COSIM 212-316] Starting C post checking ...
+INFO: Unable to open input/predictions file, using default input.
+0 
+1 
+0 
+0 
+0 
+INFO: Saved inference results to file: tb_data/rtl_cosim_results.log
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1
+INFO:
+Report time       : Mon Jun  8 05:18:35 PM IST 2026.
+Solution          : solution1.
+Simulation tool   : xsim.
+
++----------+----------+-----------------------------------------------+-----------------------------------------------+----------------------+
+|          |          |             Latency(Clock Cycles)             |              Interval(Clock Cycles)           | Total Execution Time |
++   RTL    +  Status  +-----------------------------------------------+-----------------------------------------------+    (Clock Cycles)    +
+|          |          |      min      |      avg      |      max      |      min      |      avg      |      max      |                      |
++----------+----------+-----------------------------------------------+-----------------------------------------------+----------------------+
+|      VHDL|        NA|             NA|             NA|             NA|             NA|             NA|             NA|                    NA|
+|   Verilog|      Pass|             NA|             NA|             NA|             NA|             NA|             NA|                    NA|
++----------+----------+-----------------------------------------------+-----------------------------------------------+----------------------+
+
+***** C/RTL SIMULATION COMPLETED IN 0h0m20s *****
+***** C/RTL VALIDATION *****
+INFO: Test PASSED
+***** EXPORT IP *****
+INFO: [HLS 200-1510] Running: export_design -format ip_catalog -version 1.0.0 
+INFO: [IMPL 213-8] Exporting RTL as a Vivado IP.
+
+****** Vivado v2024.1 (64-bit)
+  **** SW Build 5076996 on Wed May 22 18:36:09 MDT 2024
+  **** IP Build 5075265 on Wed May 22 21:45:21 MDT 2024
+  **** SharedData Build 5076995 on Wed May 22 18:29:18 MDT 2024
+  **** Start of session at: Mon Jun  8 17:18:45 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source run_ippack.tcl -notrace
+INFO: calling package_hls_ip ip_types=vitis sysgen json_file=/home/b/Physics/hls4ml/examples/snn_example/test/test_prj/solution1/solution1_data.json outdir=/home/b/Physics/hls4ml/examples/snn_example/test/test_prj/solution1/impl/ip srcdir=/home/b/Physics/hls4ml/examples/snn_example/test/test_prj/solution1 sort_interfaces_ports=false
+INFO: Copied 1 ipmisc file(s) to /home/b/Physics/hls4ml/examples/snn_example/test/test_prj/solution1/impl/ip/misc
+INFO: Copied 20 verilog file(s) to /home/b/Physics/hls4ml/examples/snn_example/test/test_prj/solution1/impl/ip/hdl/verilog
+INFO: Copied 15 vhdl file(s) to /home/b/Physics/hls4ml/examples/snn_example/test/test_prj/solution1/impl/ip/hdl/vhdl
+INFO: Import ports from HDL: /home/b/Physics/hls4ml/examples/snn_example/test/test_prj/solution1/impl/ip/hdl/vhdl/test.vhd (test)
+INFO: Add axi4stream interface x_t
+INFO: Add axi4stream interface layer5_out
+INFO: [IP_Flow 19-234] Refreshing IP repositories
+INFO: [IP_Flow 19-1704] No user IP repositories specified
+INFO: [IP_Flow 19-2313] Loaded Vivado IP repository '/tools/Xilinx/Vivado/2024.1/data/ip'.
+INFO: Add clock interface ap_clk
+INFO: Add reset interface ap_rst_n
+INFO: Add ap_ctrl interface ap_ctrl
+INFO: Calling post_process_vitis to specialize IP
+INFO: Calling post_process_sysgen to specialize IP
+Generating sysgen info xml from json file
+INFO: Created IP /home/b/Physics/hls4ml/examples/snn_example/test/test_prj/solution1/impl/ip/component.xml
+INFO: Created IP archive /home/b/Physics/hls4ml/examples/snn_example/test/test_prj/solution1/impl/ip/xilinx_com_hls_test_1_0.zip
+INFO: [Common 17-206] Exiting Vivado at Mon Jun  8 17:18:54 2026...
+INFO: [HLS 200-802] Generated output file test_prj/solution1/impl/export.zip
+INFO: [HLS 200-2161] Finished Command export_design Elapsed time: 00:00:20; Allocated memory: 0.000 MB.
+***** EXPORT IP COMPLETED IN 0h0m20s *****
+***** VIVADO SYNTHESIS *****
+
+****** Vivado v2024.1 (64-bit)
+  **** SW Build 5076996 on Wed May 22 18:36:09 MDT 2024
+  **** IP Build 5075265 on Wed May 22 21:45:21 MDT 2024
+  **** SharedData Build 5076995 on Wed May 22 18:29:18 MDT 2024
+  **** Start of session at: Mon Jun  8 17:19:05 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source vivado_synth.tcl
+# set tcldir [file dirname [info script]]
+# source [file join $tcldir project.tcl]
+## variable project_name
+## set project_name "test"
+## variable backend
+## set backend "vitis"
+## variable part
+## set part "xczu7ev-ffvc1156-2-e"
+## variable clock_period
+## set clock_period 5
+## variable clock_uncertainty
+## set clock_uncertainty 18%
+## variable version
+## set version "1.0.0"
+## variable maximum_size
+## set maximum_size 4096
+# add_files ${project_name}_prj/solution1/syn/verilog
+# synth_design -top ${project_name} -part $part
+Command: synth_design -top test -part xczu7ev-ffvc1156-2-e
+Starting synth_design
+Attempting to get a license for feature 'Synthesis' and/or device 'xczu7ev'
+INFO: [Common 17-349] Got license for feature 'Synthesis' and/or device 'xczu7ev'
+INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 4 processes.
+INFO: [Synth 8-7078] Launching helper process for spawning children vivado processes
+INFO: [Synth 8-7075] Helper process launched with PID 1606768
+---------------------------------------------------------------------------------
+Starting Synthesize : Time (s): cpu = 00:00:03 ; elapsed = 00:00:03 . Memory (MB): peak = 1878.809 ; gain = 428.602 ; free physical = 215 ; free virtual = 20523
+---------------------------------------------------------------------------------
+INFO: [Synth 8-6157] synthesizing module 'test' [/home/b/Physics/hls4ml/examples/snn_example/test/test_prj/solution1/syn/verilog/test.v:9]
+INFO: [Synth 8-6157] synthesizing module 'test_dense_array_ap_fixed_2u_array_ap_fixed_8_4_5_3_0_8u_config2_s' [/home/b/Physics/hls4ml/examples/snn_example/test/test_prj/solution1/syn/verilog/test_dense_array_ap_fixed_2u_array_ap_fixed_8_4_5_3_0_8u_config2_s.v:9]
+INFO: [Synth 8-6157] synthesizing module 'test_dense_latency_wrapper_ap_fixed_8_4_5_3_0_ap_fixed_8_4_5_3_0_config2_s' [/home/b/Physics/hls4ml/examples/snn_example/test/test_prj/solution1/syn/verilog/test_dense_latency_wrapper_ap_fixed_8_4_5_3_0_ap_fixed_8_4_5_3_0_config2_s.v:9]
+INFO: [Synth 8-6157] synthesizing module 'test_mul_8s_5s_12_1_1' [/home/b/Physics/hls4ml/examples/snn_example/test/test_prj/solution1/syn/verilog/test_mul_8s_5s_12_1_1.v:5]
+	Parameter ID bound to: 1 - type: integer 
+	Parameter NUM_STAGE bound to: 1 - type: integer 
+	Parameter din0_WIDTH bound to: 8 - type: integer 
+	Parameter din1_WIDTH bound to: 5 - type: integer 
+	Parameter dout_WIDTH bound to: 12 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'test_mul_8s_5s_12_1_1' (0#1) [/home/b/Physics/hls4ml/examples/snn_example/test/test_prj/solution1/syn/verilog/test_mul_8s_5s_12_1_1.v:5]
+INFO: [Synth 8-6155] done synthesizing module 'test_dense_latency_wrapper_ap_fixed_8_4_5_3_0_ap_fixed_8_4_5_3_0_config2_s' (0#1) [/home/b/Physics/hls4ml/examples/snn_example/test/test_prj/solution1/syn/verilog/test_dense_latency_wrapper_ap_fixed_8_4_5_3_0_ap_fixed_8_4_5_3_0_config2_s.v:9]
+INFO: [Synth 8-6157] synthesizing module 'test_regslice_both' [/home/b/Physics/hls4ml/examples/snn_example/test/test_prj/solution1/syn/verilog/test_regslice_both.v:9]
+	Parameter DataWidth bound to: 16 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'test_regslice_both' (0#1) [/home/b/Physics/hls4ml/examples/snn_example/test/test_prj/solution1/syn/verilog/test_regslice_both.v:9]
+INFO: [Synth 8-6155] done synthesizing module 'test_dense_array_ap_fixed_2u_array_ap_fixed_8_4_5_3_0_8u_config2_s' (0#1) [/home/b/Physics/hls4ml/examples/snn_example/test/test_prj/solution1/syn/verilog/test_dense_array_ap_fixed_2u_array_ap_fixed_8_4_5_3_0_8u_config2_s.v:9]
+INFO: [Synth 8-6157] synthesizing module 'test_lif_neuron_array_ap_fixed_8u_array_ap_fixed_8_4_5_3_0_8u_config3_s' [/home/b/Physics/hls4ml/examples/snn_example/test/test_prj/solution1/syn/verilog/test_lif_neuron_array_ap_fixed_8u_array_ap_fixed_8_4_5_3_0_8u_config3_s.v:9]
+INFO: [Synth 8-6157] synthesizing module 'test_mul_8s_5ns_12_1_1' [/home/b/Physics/hls4ml/examples/snn_example/test/test_prj/solution1/syn/verilog/test_mul_8s_5ns_12_1_1.v:5]
+	Parameter ID bound to: 1 - type: integer 
+	Parameter NUM_STAGE bound to: 1 - type: integer 
+	Parameter din0_WIDTH bound to: 8 - type: integer 
+	Parameter din1_WIDTH bound to: 5 - type: integer 
+	Parameter dout_WIDTH bound to: 12 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'test_mul_8s_5ns_12_1_1' (0#1) [/home/b/Physics/hls4ml/examples/snn_example/test/test_prj/solution1/syn/verilog/test_mul_8s_5ns_12_1_1.v:5]
+INFO: [Synth 8-6155] done synthesizing module 'test_lif_neuron_array_ap_fixed_8u_array_ap_fixed_8_4_5_3_0_8u_config3_s' (0#1) [/home/b/Physics/hls4ml/examples/snn_example/test/test_prj/solution1/syn/verilog/test_lif_neuron_array_ap_fixed_8u_array_ap_fixed_8_4_5_3_0_8u_config3_s.v:9]
+INFO: [Synth 8-6157] synthesizing module 'test_dense_array_ap_fixed_8u_array_ap_fixed_8_4_5_3_0_2u_config4_s' [/home/b/Physics/hls4ml/examples/snn_example/test/test_prj/solution1/syn/verilog/test_dense_array_ap_fixed_8u_array_ap_fixed_8_4_5_3_0_2u_config4_s.v:9]
+INFO: [Synth 8-6157] synthesizing module 'test_dense_latency_wrapper_ap_fixed_8_4_5_3_0_ap_fixed_8_4_5_3_0_config4_s' [/home/b/Physics/hls4ml/examples/snn_example/test/test_prj/solution1/syn/verilog/test_dense_latency_wrapper_ap_fixed_8_4_5_3_0_ap_fixed_8_4_5_3_0_config4_s.v:9]
+INFO: [Synth 8-6155] done synthesizing module 'test_dense_latency_wrapper_ap_fixed_8_4_5_3_0_ap_fixed_8_4_5_3_0_config4_s' (0#1) [/home/b/Physics/hls4ml/examples/snn_example/test/test_prj/solution1/syn/verilog/test_dense_latency_wrapper_ap_fixed_8_4_5_3_0_ap_fixed_8_4_5_3_0_config4_s.v:9]
+INFO: [Synth 8-6155] done synthesizing module 'test_dense_array_ap_fixed_8u_array_ap_fixed_8_4_5_3_0_2u_config4_s' (0#1) [/home/b/Physics/hls4ml/examples/snn_example/test/test_prj/solution1/syn/verilog/test_dense_array_ap_fixed_8u_array_ap_fixed_8_4_5_3_0_2u_config4_s.v:9]
+INFO: [Synth 8-6157] synthesizing module 'test_snn_readout_array_ap_fixed_8_4_5_3_0_2u_array_ap_int_8_1u_config5_s' [/home/b/Physics/hls4ml/examples/snn_example/test/test_prj/solution1/syn/verilog/test_snn_readout_array_ap_fixed_8_4_5_3_0_2u_array_ap_int_8_1u_config5_s.v:9]
+INFO: [Synth 8-6157] synthesizing module 'test_regslice_both__parameterized0' [/home/b/Physics/hls4ml/examples/snn_example/test/test_prj/solution1/syn/verilog/test_regslice_both.v:9]
+	Parameter DataWidth bound to: 8 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'test_regslice_both__parameterized0' (0#1) [/home/b/Physics/hls4ml/examples/snn_example/test/test_prj/solution1/syn/verilog/test_regslice_both.v:9]
+INFO: [Synth 8-6155] done synthesizing module 'test_snn_readout_array_ap_fixed_8_4_5_3_0_2u_array_ap_int_8_1u_config5_s' (0#1) [/home/b/Physics/hls4ml/examples/snn_example/test/test_prj/solution1/syn/verilog/test_snn_readout_array_ap_fixed_8_4_5_3_0_2u_array_ap_int_8_1u_config5_s.v:9]
+INFO: [Synth 8-6157] synthesizing module 'test_fifo_w64_d1_S' [/home/b/Physics/hls4ml/examples/snn_example/test/test_prj/solution1/syn/verilog/test_fifo_w64_d1_S.v:11]
+INFO: [Synth 8-6157] synthesizing module 'test_fifo_w64_d1_S_ShiftReg' [/home/b/Physics/hls4ml/examples/snn_example/test/test_prj/solution1/syn/verilog/test_fifo_w64_d1_S.v:129]
+	Parameter DATA_WIDTH bound to: 64 - type: integer 
+	Parameter ADDR_WIDTH bound to: 1 - type: integer 
+	Parameter DEPTH bound to: 1 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'test_fifo_w64_d1_S_ShiftReg' (0#1) [/home/b/Physics/hls4ml/examples/snn_example/test/test_prj/solution1/syn/verilog/test_fifo_w64_d1_S.v:129]
+INFO: [Synth 8-6155] done synthesizing module 'test_fifo_w64_d1_S' (0#1) [/home/b/Physics/hls4ml/examples/snn_example/test/test_prj/solution1/syn/verilog/test_fifo_w64_d1_S.v:11]
+INFO: [Synth 8-6157] synthesizing module 'test_fifo_w16_d1_S' [/home/b/Physics/hls4ml/examples/snn_example/test/test_prj/solution1/syn/verilog/test_fifo_w16_d1_S.v:11]
+INFO: [Synth 8-6157] synthesizing module 'test_fifo_w16_d1_S_ShiftReg' [/home/b/Physics/hls4ml/examples/snn_example/test/test_prj/solution1/syn/verilog/test_fifo_w16_d1_S.v:129]
+	Parameter DATA_WIDTH bound to: 16 - type: integer 
+	Parameter ADDR_WIDTH bound to: 1 - type: integer 
+	Parameter DEPTH bound to: 1 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'test_fifo_w16_d1_S_ShiftReg' (0#1) [/home/b/Physics/hls4ml/examples/snn_example/test/test_prj/solution1/syn/verilog/test_fifo_w16_d1_S.v:129]
+INFO: [Synth 8-6155] done synthesizing module 'test_fifo_w16_d1_S' (0#1) [/home/b/Physics/hls4ml/examples/snn_example/test/test_prj/solution1/syn/verilog/test_fifo_w16_d1_S.v:11]
+INFO: [Synth 8-6157] synthesizing module 'test_start_for_lif_neuron_array_ap_fixed_8u_array_ap_fixed_8_4_5_3_0_8u_config3_U0' [/home/b/Physics/hls4ml/examples/snn_example/test/test_prj/solution1/syn/verilog/test_start_for_lif_neuron_array_ap_fixed_8u_array_ap_fixed_8_4_5_3_0_8u_config3_U0.v:11]
+INFO: [Synth 8-6157] synthesizing module 'test_start_for_lif_neuron_array_ap_fixed_8u_array_ap_fixed_8_4_5_3_0_8u_config3_U0_ShiftReg' [/home/b/Physics/hls4ml/examples/snn_example/test/test_prj/solution1/syn/verilog/test_start_for_lif_neuron_array_ap_fixed_8u_array_ap_fixed_8_4_5_3_0_8u_config3_U0.v:125]
+	Parameter DATA_WIDTH bound to: 1 - type: integer 
+	Parameter ADDR_WIDTH bound to: 1 - type: integer 
+	Parameter DEPTH bound to: 2 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'test_start_for_lif_neuron_array_ap_fixed_8u_array_ap_fixed_8_4_5_3_0_8u_config3_U0_ShiftReg' (0#1) [/home/b/Physics/hls4ml/examples/snn_example/test/test_prj/solution1/syn/verilog/test_start_for_lif_neuron_array_ap_fixed_8u_array_ap_fixed_8_4_5_3_0_8u_config3_U0.v:125]
+INFO: [Synth 8-6155] done synthesizing module 'test_start_for_lif_neuron_array_ap_fixed_8u_array_ap_fixed_8_4_5_3_0_8u_config3_U0' (0#1) [/home/b/Physics/hls4ml/examples/snn_example/test/test_prj/solution1/syn/verilog/test_start_for_lif_neuron_array_ap_fixed_8u_array_ap_fixed_8_4_5_3_0_8u_config3_U0.v:11]
+INFO: [Synth 8-6157] synthesizing module 'test_start_for_dense_array_ap_fixed_8u_array_ap_fixed_8_4_5_3_0_2u_config4_U0' [/home/b/Physics/hls4ml/examples/snn_example/test/test_prj/solution1/syn/verilog/test_start_for_dense_array_ap_fixed_8u_array_ap_fixed_8_4_5_3_0_2u_config4_U0.v:11]
+INFO: [Synth 8-6157] synthesizing module 'test_start_for_dense_array_ap_fixed_8u_array_ap_fixed_8_4_5_3_0_2u_config4_U0_ShiftReg' [/home/b/Physics/hls4ml/examples/snn_example/test/test_prj/solution1/syn/verilog/test_start_for_dense_array_ap_fixed_8u_array_ap_fixed_8_4_5_3_0_2u_config4_U0.v:125]
+	Parameter DATA_WIDTH bound to: 1 - type: integer 
+	Parameter ADDR_WIDTH bound to: 1 - type: integer 
+	Parameter DEPTH bound to: 2 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'test_start_for_dense_array_ap_fixed_8u_array_ap_fixed_8_4_5_3_0_2u_config4_U0_ShiftReg' (0#1) [/home/b/Physics/hls4ml/examples/snn_example/test/test_prj/solution1/syn/verilog/test_start_for_dense_array_ap_fixed_8u_array_ap_fixed_8_4_5_3_0_2u_config4_U0.v:125]
+INFO: [Synth 8-6155] done synthesizing module 'test_start_for_dense_array_ap_fixed_8u_array_ap_fixed_8_4_5_3_0_2u_config4_U0' (0#1) [/home/b/Physics/hls4ml/examples/snn_example/test/test_prj/solution1/syn/verilog/test_start_for_dense_array_ap_fixed_8u_array_ap_fixed_8_4_5_3_0_2u_config4_U0.v:11]
+INFO: [Synth 8-6157] synthesizing module 'test_start_for_snn_readout_array_ap_fixed_8_4_5_3_0_2u_array_ap_int_8_1u_config5_U0' [/home/b/Physics/hls4ml/examples/snn_example/test/test_prj/solution1/syn/verilog/test_start_for_snn_readout_array_ap_fixed_8_4_5_3_0_2u_array_ap_int_8_1u_config5_U0.v:11]
+INFO: [Synth 8-6157] synthesizing module 'test_start_for_snn_readout_array_ap_fixed_8_4_5_3_0_2u_array_ap_int_8_1u_config5_U0_ShiftReg' [/home/b/Physics/hls4ml/examples/snn_example/test/test_prj/solution1/syn/verilog/test_start_for_snn_readout_array_ap_fixed_8_4_5_3_0_2u_array_ap_int_8_1u_config5_U0.v:125]
+	Parameter DATA_WIDTH bound to: 1 - type: integer 
+	Parameter ADDR_WIDTH bound to: 1 - type: integer 
+	Parameter DEPTH bound to: 2 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'test_start_for_snn_readout_array_ap_fixed_8_4_5_3_0_2u_array_ap_int_8_1u_config5_U0_ShiftReg' (0#1) [/home/b/Physics/hls4ml/examples/snn_example/test/test_prj/solution1/syn/verilog/test_start_for_snn_readout_array_ap_fixed_8_4_5_3_0_2u_array_ap_int_8_1u_config5_U0.v:125]
+INFO: [Synth 8-6155] done synthesizing module 'test_start_for_snn_readout_array_ap_fixed_8_4_5_3_0_2u_array_ap_int_8_1u_config5_U0' (0#1) [/home/b/Physics/hls4ml/examples/snn_example/test/test_prj/solution1/syn/verilog/test_start_for_snn_readout_array_ap_fixed_8_4_5_3_0_2u_array_ap_int_8_1u_config5_U0.v:11]
+INFO: [Synth 8-6155] done synthesizing module 'test' (0#1) [/home/b/Physics/hls4ml/examples/snn_example/test/test_prj/solution1/syn/verilog/test.v:9]
+WARNING: [Synth 8-7129] Port addr[0] in module test_fifo_w16_d1_S_ShiftReg is either unconnected or has no load
+WARNING: [Synth 8-7129] Port addr[0] in module test_fifo_w64_d1_S_ShiftReg is either unconnected or has no load
+WARNING: [Synth 8-7129] Port layer4_out_num_data_valid[1] in module test_snn_readout_array_ap_fixed_8_4_5_3_0_2u_array_ap_int_8_1u_config5_s is either unconnected or has no load
+WARNING: [Synth 8-7129] Port layer4_out_num_data_valid[0] in module test_snn_readout_array_ap_fixed_8_4_5_3_0_2u_array_ap_int_8_1u_config5_s is either unconnected or has no load
+WARNING: [Synth 8-7129] Port layer4_out_fifo_cap[1] in module test_snn_readout_array_ap_fixed_8_4_5_3_0_2u_array_ap_int_8_1u_config5_s is either unconnected or has no load
+WARNING: [Synth 8-7129] Port layer4_out_fifo_cap[0] in module test_snn_readout_array_ap_fixed_8_4_5_3_0_2u_array_ap_int_8_1u_config5_s is either unconnected or has no load
+WARNING: [Synth 8-7129] Port data_7_val8[1] in module test_dense_latency_wrapper_ap_fixed_8_4_5_3_0_ap_fixed_8_4_5_3_0_config4_s is either unconnected or has no load
+WARNING: [Synth 8-7129] Port data_7_val8[0] in module test_dense_latency_wrapper_ap_fixed_8_4_5_3_0_ap_fixed_8_4_5_3_0_config4_s is either unconnected or has no load
+WARNING: [Synth 8-7129] Port ap_rst in module test_dense_latency_wrapper_ap_fixed_8_4_5_3_0_ap_fixed_8_4_5_3_0_config4_s is either unconnected or has no load
+WARNING: [Synth 8-7129] Port layer3_out_num_data_valid[1] in module test_dense_array_ap_fixed_8u_array_ap_fixed_8_4_5_3_0_2u_config4_s is either unconnected or has no load
+WARNING: [Synth 8-7129] Port layer3_out_num_data_valid[0] in module test_dense_array_ap_fixed_8u_array_ap_fixed_8_4_5_3_0_2u_config4_s is either unconnected or has no load
+WARNING: [Synth 8-7129] Port layer3_out_fifo_cap[1] in module test_dense_array_ap_fixed_8u_array_ap_fixed_8_4_5_3_0_2u_config4_s is either unconnected or has no load
+WARNING: [Synth 8-7129] Port layer3_out_fifo_cap[0] in module test_dense_array_ap_fixed_8u_array_ap_fixed_8_4_5_3_0_2u_config4_s is either unconnected or has no load
+WARNING: [Synth 8-7129] Port layer4_out_num_data_valid[1] in module test_dense_array_ap_fixed_8u_array_ap_fixed_8_4_5_3_0_2u_config4_s is either unconnected or has no load
+WARNING: [Synth 8-7129] Port layer4_out_num_data_valid[0] in module test_dense_array_ap_fixed_8u_array_ap_fixed_8_4_5_3_0_2u_config4_s is either unconnected or has no load
+WARNING: [Synth 8-7129] Port layer4_out_fifo_cap[1] in module test_dense_array_ap_fixed_8u_array_ap_fixed_8_4_5_3_0_2u_config4_s is either unconnected or has no load
+WARNING: [Synth 8-7129] Port layer4_out_fifo_cap[0] in module test_dense_array_ap_fixed_8u_array_ap_fixed_8_4_5_3_0_2u_config4_s is either unconnected or has no load
+WARNING: [Synth 8-7129] Port layer2_out_num_data_valid[1] in module test_lif_neuron_array_ap_fixed_8u_array_ap_fixed_8_4_5_3_0_8u_config3_s is either unconnected or has no load
+WARNING: [Synth 8-7129] Port layer2_out_num_data_valid[0] in module test_lif_neuron_array_ap_fixed_8u_array_ap_fixed_8_4_5_3_0_8u_config3_s is either unconnected or has no load
+WARNING: [Synth 8-7129] Port layer2_out_fifo_cap[1] in module test_lif_neuron_array_ap_fixed_8u_array_ap_fixed_8_4_5_3_0_8u_config3_s is either unconnected or has no load
+WARNING: [Synth 8-7129] Port layer2_out_fifo_cap[0] in module test_lif_neuron_array_ap_fixed_8u_array_ap_fixed_8_4_5_3_0_8u_config3_s is either unconnected or has no load
+WARNING: [Synth 8-7129] Port layer3_out_num_data_valid[1] in module test_lif_neuron_array_ap_fixed_8u_array_ap_fixed_8_4_5_3_0_8u_config3_s is either unconnected or has no load
+WARNING: [Synth 8-7129] Port layer3_out_num_data_valid[0] in module test_lif_neuron_array_ap_fixed_8u_array_ap_fixed_8_4_5_3_0_8u_config3_s is either unconnected or has no load
+WARNING: [Synth 8-7129] Port layer3_out_fifo_cap[1] in module test_lif_neuron_array_ap_fixed_8u_array_ap_fixed_8_4_5_3_0_8u_config3_s is either unconnected or has no load
+WARNING: [Synth 8-7129] Port layer3_out_fifo_cap[0] in module test_lif_neuron_array_ap_fixed_8u_array_ap_fixed_8_4_5_3_0_8u_config3_s is either unconnected or has no load
+WARNING: [Synth 8-7129] Port ap_rst in module test_dense_latency_wrapper_ap_fixed_8_4_5_3_0_ap_fixed_8_4_5_3_0_config2_s is either unconnected or has no load
+WARNING: [Synth 8-7129] Port layer2_out_num_data_valid[1] in module test_dense_array_ap_fixed_2u_array_ap_fixed_8_4_5_3_0_8u_config2_s is either unconnected or has no load
+WARNING: [Synth 8-7129] Port layer2_out_num_data_valid[0] in module test_dense_array_ap_fixed_2u_array_ap_fixed_8_4_5_3_0_8u_config2_s is either unconnected or has no load
+WARNING: [Synth 8-7129] Port layer2_out_fifo_cap[1] in module test_dense_array_ap_fixed_2u_array_ap_fixed_8_4_5_3_0_8u_config2_s is either unconnected or has no load
+WARNING: [Synth 8-7129] Port layer2_out_fifo_cap[0] in module test_dense_array_ap_fixed_2u_array_ap_fixed_8_4_5_3_0_8u_config2_s is either unconnected or has no load
+---------------------------------------------------------------------------------
+Finished Synthesize : Time (s): cpu = 00:00:04 ; elapsed = 00:00:04 . Memory (MB): peak = 1958.777 ; gain = 508.570 ; free physical = 217 ; free virtual = 20601
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Constraint Validation : Time (s): cpu = 00:00:04 ; elapsed = 00:00:04 . Memory (MB): peak = 1976.590 ; gain = 526.383 ; free physical = 205 ; free virtual = 20583
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Loading Part and Timing Information
+---------------------------------------------------------------------------------
+Loading part: xczu7ev-ffvc1156-2-e
+INFO: [Synth 8-6742] Reading net delay rules and data
+INFO: [Device 21-403] Loading part xczu7ev-ffvc1156-2-e
+---------------------------------------------------------------------------------
+Finished Loading Part and Timing Information : Time (s): cpu = 00:00:04 ; elapsed = 00:00:04 . Memory (MB): peak = 1993.500 ; gain = 543.293 ; free physical = 208 ; free virtual = 20586
+---------------------------------------------------------------------------------
+INFO: [Synth 8-802] inferred FSM for state register 'state_reg' in module 'test_regslice_both'
+INFO: [Synth 8-4490] FSM extraction disabled for register 'ap_CS_fsm_reg' through user attribute
+INFO: [Synth 8-4490] FSM extraction disabled for register 'ap_CS_fsm_reg' through user attribute
+INFO: [Synth 8-802] inferred FSM for state register 'state_reg' in module 'test_regslice_both__parameterized0'
+---------------------------------------------------------------------------------------------------
+                   State |                     New Encoding |                Previous Encoding 
+---------------------------------------------------------------------------------------------------
+                    ZERO |                               00 |                               10
+                     ONE |                               10 |                               11
+                     TWO |                               01 |                               01
+---------------------------------------------------------------------------------------------------
+INFO: [Synth 8-3354] encoded FSM with state register 'state_reg' using encoding 'sequential' in module 'test_regslice_both'
+---------------------------------------------------------------------------------------------------
+                   State |                     New Encoding |                Previous Encoding 
+---------------------------------------------------------------------------------------------------
+                    ZERO |                               00 |                               10
+                     ONE |                               10 |                               11
+                     TWO |                               01 |                               01
+---------------------------------------------------------------------------------------------------
+INFO: [Synth 8-3354] encoded FSM with state register 'state_reg' using encoding 'sequential' in module 'test_regslice_both__parameterized0'
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:05 ; elapsed = 00:00:05 . Memory (MB): peak = 1993.500 ; gain = 543.293 ; free physical = 324 ; free virtual = 20600
+---------------------------------------------------------------------------------
+No constraint files found.
+---------------------------------------------------------------------------------
+Start RTL Component Statistics 
+---------------------------------------------------------------------------------
+Detailed RTL Component Info : 
++---Adders : 
+	   2 Input   16 Bit       Adders := 4     
+	   3 Input   12 Bit       Adders := 8     
+	   2 Input   12 Bit       Adders := 2     
+	   3 Input   11 Bit       Adders := 4     
+	   3 Input    8 Bit       Adders := 11    
+	   2 Input    8 Bit       Adders := 12    
+	   6 Input    8 Bit       Adders := 1     
+	   8 Input    8 Bit       Adders := 1     
+	   2 Input    7 Bit       Adders := 3     
+	   2 Input    6 Bit       Adders := 6     
+	   2 Input    2 Bit       Adders := 6     
+	   2 Input    1 Bit       Adders := 6     
++---Registers : 
+	               64 Bit    Registers := 2     
+	               16 Bit    Registers := 5     
+	                8 Bit    Registers := 28    
+	                6 Bit    Registers := 2     
+	                3 Bit    Registers := 1     
+	                2 Bit    Registers := 9     
+	                1 Bit    Registers := 45    
++---Muxes : 
+	   2 Input   16 Bit        Muxes := 1     
+	   2 Input    8 Bit        Muxes := 9     
+	   4 Input    3 Bit        Muxes := 1     
+	   2 Input    3 Bit        Muxes := 1     
+	   2 Input    2 Bit        Muxes := 34    
+	   3 Input    2 Bit        Muxes := 6     
+	   4 Input    2 Bit        Muxes := 3     
+	   2 Input    1 Bit        Muxes := 44    
+---------------------------------------------------------------------------------
+Finished RTL Component Statistics 
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Part Resource Summary
+---------------------------------------------------------------------------------
+Part Resources:
+DSPs: 1728 (col length:144)
+BRAMs: 624 (col length: RAMB18 144 RAMB36 72)
+---------------------------------------------------------------------------------
+Finished Part Resource Summary
+---------------------------------------------------------------------------------
+No constraint files found.
+---------------------------------------------------------------------------------
+Start Cross Boundary and Area Optimization
+---------------------------------------------------------------------------------
+WARNING: [Synth 8-7080] Parallel synthesis criteria is not met
+WARNING: [Synth 8-7129] Port layer4_out_num_data_valid[1] in module test_snn_readout_array_ap_fixed_8_4_5_3_0_2u_array_ap_int_8_1u_config5_s is either unconnected or has no load
+WARNING: [Synth 8-7129] Port layer4_out_num_data_valid[0] in module test_snn_readout_array_ap_fixed_8_4_5_3_0_2u_array_ap_int_8_1u_config5_s is either unconnected or has no load
+WARNING: [Synth 8-7129] Port layer4_out_fifo_cap[1] in module test_snn_readout_array_ap_fixed_8_4_5_3_0_2u_array_ap_int_8_1u_config5_s is either unconnected or has no load
+WARNING: [Synth 8-7129] Port layer4_out_fifo_cap[0] in module test_snn_readout_array_ap_fixed_8_4_5_3_0_2u_array_ap_int_8_1u_config5_s is either unconnected or has no load
+WARNING: [Synth 8-7129] Port layer3_out_num_data_valid[1] in module test_dense_array_ap_fixed_8u_array_ap_fixed_8_4_5_3_0_2u_config4_s is either unconnected or has no load
+WARNING: [Synth 8-7129] Port layer3_out_num_data_valid[0] in module test_dense_array_ap_fixed_8u_array_ap_fixed_8_4_5_3_0_2u_config4_s is either unconnected or has no load
+WARNING: [Synth 8-7129] Port layer3_out_fifo_cap[1] in module test_dense_array_ap_fixed_8u_array_ap_fixed_8_4_5_3_0_2u_config4_s is either unconnected or has no load
+WARNING: [Synth 8-7129] Port layer3_out_fifo_cap[0] in module test_dense_array_ap_fixed_8u_array_ap_fixed_8_4_5_3_0_2u_config4_s is either unconnected or has no load
+WARNING: [Synth 8-7129] Port layer4_out_num_data_valid[1] in module test_dense_array_ap_fixed_8u_array_ap_fixed_8_4_5_3_0_2u_config4_s is either unconnected or has no load
+WARNING: [Synth 8-7129] Port layer4_out_num_data_valid[0] in module test_dense_array_ap_fixed_8u_array_ap_fixed_8_4_5_3_0_2u_config4_s is either unconnected or has no load
+WARNING: [Synth 8-7129] Port layer4_out_fifo_cap[1] in module test_dense_array_ap_fixed_8u_array_ap_fixed_8_4_5_3_0_2u_config4_s is either unconnected or has no load
+WARNING: [Synth 8-7129] Port layer4_out_fifo_cap[0] in module test_dense_array_ap_fixed_8u_array_ap_fixed_8_4_5_3_0_2u_config4_s is either unconnected or has no load
+WARNING: [Synth 8-7129] Port layer2_out_num_data_valid[1] in module test_lif_neuron_array_ap_fixed_8u_array_ap_fixed_8_4_5_3_0_8u_config3_s is either unconnected or has no load
+WARNING: [Synth 8-7129] Port layer2_out_num_data_valid[0] in module test_lif_neuron_array_ap_fixed_8u_array_ap_fixed_8_4_5_3_0_8u_config3_s is either unconnected or has no load
+WARNING: [Synth 8-7129] Port layer2_out_fifo_cap[1] in module test_lif_neuron_array_ap_fixed_8u_array_ap_fixed_8_4_5_3_0_8u_config3_s is either unconnected or has no load
+WARNING: [Synth 8-7129] Port layer2_out_fifo_cap[0] in module test_lif_neuron_array_ap_fixed_8u_array_ap_fixed_8_4_5_3_0_8u_config3_s is either unconnected or has no load
+WARNING: [Synth 8-7129] Port layer3_out_num_data_valid[1] in module test_lif_neuron_array_ap_fixed_8u_array_ap_fixed_8_4_5_3_0_8u_config3_s is either unconnected or has no load
+WARNING: [Synth 8-7129] Port layer3_out_num_data_valid[0] in module test_lif_neuron_array_ap_fixed_8u_array_ap_fixed_8_4_5_3_0_8u_config3_s is either unconnected or has no load
+WARNING: [Synth 8-7129] Port layer3_out_fifo_cap[1] in module test_lif_neuron_array_ap_fixed_8u_array_ap_fixed_8_4_5_3_0_8u_config3_s is either unconnected or has no load
+WARNING: [Synth 8-7129] Port layer3_out_fifo_cap[0] in module test_lif_neuron_array_ap_fixed_8u_array_ap_fixed_8_4_5_3_0_8u_config3_s is either unconnected or has no load
+WARNING: [Synth 8-7129] Port layer2_out_num_data_valid[1] in module test_dense_array_ap_fixed_2u_array_ap_fixed_8_4_5_3_0_8u_config2_s is either unconnected or has no load
+WARNING: [Synth 8-7129] Port layer2_out_num_data_valid[0] in module test_dense_array_ap_fixed_2u_array_ap_fixed_8_4_5_3_0_8u_config2_s is either unconnected or has no load
+WARNING: [Synth 8-7129] Port layer2_out_fifo_cap[1] in module test_dense_array_ap_fixed_2u_array_ap_fixed_8_4_5_3_0_8u_config2_s is either unconnected or has no load
+WARNING: [Synth 8-7129] Port layer2_out_fifo_cap[0] in module test_dense_array_ap_fixed_2u_array_ap_fixed_8_4_5_3_0_8u_config2_s is either unconnected or has no load
+---------------------------------------------------------------------------------
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:10 ; elapsed = 00:00:11 . Memory (MB): peak = 2856.453 ; gain = 1406.246 ; free physical = 466 ; free virtual = 19690
+---------------------------------------------------------------------------------
+No constraint files found.
+---------------------------------------------------------------------------------
+Start Timing Optimization
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Timing Optimization : Time (s): cpu = 00:00:10 ; elapsed = 00:00:11 . Memory (MB): peak = 2856.453 ; gain = 1406.246 ; free physical = 469 ; free virtual = 19693
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Technology Mapping
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Technology Mapping : Time (s): cpu = 00:00:10 ; elapsed = 00:00:11 . Memory (MB): peak = 2856.453 ; gain = 1406.246 ; free physical = 477 ; free virtual = 19700
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished IO Insertion : Time (s): cpu = 00:00:13 ; elapsed = 00:00:13 . Memory (MB): peak = 2856.453 ; gain = 1406.246 ; free physical = 462 ; free virtual = 19689
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Instances
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Instances : Time (s): cpu = 00:00:13 ; elapsed = 00:00:13 . Memory (MB): peak = 2856.453 ; gain = 1406.246 ; free physical = 462 ; free virtual = 19689
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Rebuilding User Hierarchy
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Rebuilding User Hierarchy : Time (s): cpu = 00:00:13 ; elapsed = 00:00:13 . Memory (MB): peak = 2856.453 ; gain = 1406.246 ; free physical = 464 ; free virtual = 19690
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Ports
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Ports : Time (s): cpu = 00:00:13 ; elapsed = 00:00:13 . Memory (MB): peak = 2856.453 ; gain = 1406.246 ; free physical = 464 ; free virtual = 19690
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:13 ; elapsed = 00:00:13 . Memory (MB): peak = 2856.453 ; gain = 1406.246 ; free physical = 469 ; free virtual = 19695
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Nets
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Nets : Time (s): cpu = 00:00:13 ; elapsed = 00:00:14 . Memory (MB): peak = 2856.453 ; gain = 1406.246 ; free physical = 469 ; free virtual = 19695
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Writing Synthesis Report
+---------------------------------------------------------------------------------
+
+Report BlackBoxes: 
++-+--------------+----------+
+| |BlackBox name |Instances |
++-+--------------+----------+
++-+--------------+----------+
+
+Report Cell Usage: 
++------+-------+------+
+|      |Cell   |Count |
++------+-------+------+
+|1     |BUFG   |     1|
+|2     |CARRY8 |    49|
+|3     |LUT1   |    37|
+|4     |LUT2   |   191|
+|5     |LUT3   |    53|
+|6     |LUT4   |   117|
+|7     |LUT5   |   139|
+|8     |LUT6   |   160|
+|9     |FDRE   |   346|
+|10    |FDSE   |    10|
+|11    |IBUF   |    21|
+|12    |OBUF   |    13|
++------+-------+------+
+
+Report Instance Areas: 
++------+-----------------------------------------------------------------------------------------+------------------------------------------------------------------------------------+------+
+|      |Instance                                                                                 |Module                                                                              |Cells |
++------+-----------------------------------------------------------------------------------------+------------------------------------------------------------------------------------+------+
+|1     |top                                                                                      |                                                                                    |  1137|
+|2     |  dense_array_ap_fixed_2u_array_ap_fixed_8_4_5_3_0_8u_config2_U0                         |test_dense_array_ap_fixed_2u_array_ap_fixed_8_4_5_3_0_8u_config2_s                  |   335|
+|3     |    call_ret_dense_latency_wrapper_ap_fixed_8_4_5_3_0_ap_fixed_8_4_5_3_0_config2_s_fu_47 |test_dense_latency_wrapper_ap_fixed_8_4_5_3_0_ap_fixed_8_4_5_3_0_config2_s          |    30|
+|4     |      mul_8s_5s_12_1_1_U1                                                                |test_mul_8s_5s_12_1_1                                                               |     1|
+|5     |    regslice_both_x_t_U                                                                  |test_regslice_both                                                                  |   238|
+|6     |  dense_array_ap_fixed_8u_array_ap_fixed_8_4_5_3_0_2u_config4_U0                         |test_dense_array_ap_fixed_8u_array_ap_fixed_8_4_5_3_0_2u_config4_s                  |   110|
+|7     |    call_ret_dense_latency_wrapper_ap_fixed_8_4_5_3_0_ap_fixed_8_4_5_3_0_config4_s_fu_65 |test_dense_latency_wrapper_ap_fixed_8_4_5_3_0_ap_fixed_8_4_5_3_0_config4_s          |     7|
+|8     |  layer2_out_U                                                                           |test_fifo_w64_d1_S                                                                  |   139|
+|9     |    U_test_fifo_w64_d1_S_ShiftReg                                                        |test_fifo_w64_d1_S_ShiftReg_8                                                       |   130|
+|10    |  layer3_out_U                                                                           |test_fifo_w64_d1_S_0                                                                |    16|
+|11    |    U_test_fifo_w64_d1_S_ShiftReg                                                        |test_fifo_w64_d1_S_ShiftReg                                                         |     8|
+|12    |  layer4_out_U                                                                           |test_fifo_w16_d1_S                                                                  |    37|
+|13    |    U_test_fifo_w16_d1_S_ShiftReg                                                        |test_fifo_w16_d1_S_ShiftReg                                                         |    28|
+|14    |  lif_neuron_array_ap_fixed_8u_array_ap_fixed_8_4_5_3_0_8u_config3_U0                    |test_lif_neuron_array_ap_fixed_8u_array_ap_fixed_8_4_5_3_0_8u_config3_s             |   321|
+|15    |    mul_8s_5ns_12_1_1_U10                                                                |test_mul_8s_5ns_12_1_1                                                              |    25|
+|16    |    mul_8s_5ns_12_1_1_U11                                                                |test_mul_8s_5ns_12_1_1_1                                                            |    25|
+|17    |    mul_8s_5ns_12_1_1_U12                                                                |test_mul_8s_5ns_12_1_1_2                                                            |    25|
+|18    |    mul_8s_5ns_12_1_1_U13                                                                |test_mul_8s_5ns_12_1_1_3                                                            |    25|
+|19    |    mul_8s_5ns_12_1_1_U14                                                                |test_mul_8s_5ns_12_1_1_4                                                            |    25|
+|20    |    mul_8s_5ns_12_1_1_U15                                                                |test_mul_8s_5ns_12_1_1_5                                                            |    26|
+|21    |    mul_8s_5ns_12_1_1_U8                                                                 |test_mul_8s_5ns_12_1_1_6                                                            |    26|
+|22    |    mul_8s_5ns_12_1_1_U9                                                                 |test_mul_8s_5ns_12_1_1_7                                                            |    25|
+|23    |  snn_readout_array_ap_fixed_8_4_5_3_0_2u_array_ap_int_8_1u_config5_U0                   |test_snn_readout_array_ap_fixed_8_4_5_3_0_2u_array_ap_int_8_1u_config5_s            |   114|
+|24    |    regslice_both_layer5_out_U                                                           |test_regslice_both__parameterized0                                                  |    55|
+|25    |  start_for_dense_array_ap_fixed_8u_array_ap_fixed_8_4_5_3_0_2u_config4_U0_U             |test_start_for_dense_array_ap_fixed_8u_array_ap_fixed_8_4_5_3_0_2u_config4_U0       |    10|
+|26    |  start_for_lif_neuron_array_ap_fixed_8u_array_ap_fixed_8_4_5_3_0_8u_config3_U0_U        |test_start_for_lif_neuron_array_ap_fixed_8u_array_ap_fixed_8_4_5_3_0_8u_config3_U0  |    11|
+|27    |  start_for_snn_readout_array_ap_fixed_8_4_5_3_0_2u_array_ap_int_8_1u_config5_U0_U       |test_start_for_snn_readout_array_ap_fixed_8_4_5_3_0_2u_array_ap_int_8_1u_config5_U0 |     9|
++------+-----------------------------------------------------------------------------------------+------------------------------------------------------------------------------------+------+
+---------------------------------------------------------------------------------
+Finished Writing Synthesis Report : Time (s): cpu = 00:00:13 ; elapsed = 00:00:14 . Memory (MB): peak = 2856.453 ; gain = 1406.246 ; free physical = 470 ; free virtual = 19696
+---------------------------------------------------------------------------------
+Synthesis finished with 0 errors, 0 critical warnings and 55 warnings.
+Synthesis Optimization Runtime : Time (s): cpu = 00:00:13 ; elapsed = 00:00:14 . Memory (MB): peak = 2856.453 ; gain = 1406.246 ; free physical = 470 ; free virtual = 19697
+Synthesis Optimization Complete : Time (s): cpu = 00:00:13 ; elapsed = 00:00:14 . Memory (MB): peak = 2856.461 ; gain = 1406.246 ; free physical = 470 ; free virtual = 19696
+INFO: [Project 1-571] Translating synthesized netlist
+Netlist sorting complete. Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00 . Memory (MB): peak = 2856.461 ; gain = 0.000 ; free physical = 764 ; free virtual = 19991
+INFO: [Netlist 29-17] Analyzing 71 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
+INFO: [Project 1-570] Preparing netlist for logic optimization
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2912.480 ; gain = 0.000 ; free physical = 769 ; free virtual = 20008
+INFO: [Project 1-111] Unisim Transformation Summary:
+  A total of 22 instances were transformed.
+  BUFG => BUFGCE: 1 instance 
+  IBUF => IBUF (IBUFCTRL, INBUF): 21 instances
+
+Synth Design complete | Checksum: ead61e44
+INFO: [Common 17-83] Releasing license: Synthesis
+61 Infos, 55 Warnings, 0 Critical Warnings and 0 Errors encountered.
+synth_design completed successfully
+synth_design: Time (s): cpu = 00:00:17 ; elapsed = 00:00:16 . Memory (MB): peak = 2912.480 ; gain = 1466.262 ; free physical = 768 ; free virtual = 20007
+INFO: [Common 17-2834] synth_design peak Physical Memory [PSS] (MB): overall = 2667.610; main = 2390.523; forked = 447.158
+INFO: [Common 17-2834] synth_design peak Virtual Memory [VSS] (MB): overall = 3883.504; main = 2912.484; forked = 1027.047
+# opt_design -retarget -propconst -sweep -bram_power_opt -shift_register_opt
+Command: opt_design -retarget -propconst -sweep -bram_power_opt -shift_register_opt
+Attempting to get a license for feature 'Implementation' and/or device 'xczu7ev'
+INFO: [Common 17-349] Got license for feature 'Implementation' and/or device 'xczu7ev'
+Running DRC as a precondition to command opt_design
+
+Starting DRC Task
+INFO: [DRC 23-27] Running DRC with 8 threads
+INFO: [Project 1-461] DRC finished with 0 Errors
+INFO: [Project 1-462] Please refer to the DRC report (report_drc) for more information.
+
+Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.76 . Memory (MB): peak = 2976.512 ; gain = 64.031 ; free physical = 769 ; free virtual = 20009
+
+Starting Cache Timing Information Task
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+Ending Cache Timing Information Task | Checksum: 25fc57937
+
+Time (s): cpu = 00:00:06 ; elapsed = 00:00:06 . Memory (MB): peak = 3524.348 ; gain = 547.836 ; free physical = 242 ; free virtual = 19357
+
+Starting Logic Optimization Task
+
+Phase 1 Initialization
+
+Phase 1.1 Core Generation And Design Setup
+Phase 1.1 Core Generation And Design Setup | Checksum: 25fc57937
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 3785.254 ; gain = 0.000 ; free physical = 183 ; free virtual = 19103
+
+Phase 1.2 Setup Constraints And Sort Netlist
+Phase 1.2 Setup Constraints And Sort Netlist | Checksum: 25fc57937
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 3785.254 ; gain = 0.000 ; free physical = 182 ; free virtual = 19103
+Phase 1 Initialization | Checksum: 25fc57937
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 3785.254 ; gain = 0.000 ; free physical = 182 ; free virtual = 19103
+
+Phase 2 Timer Update And Timing Data Collection
+
+Phase 2.1 Timer Update
+Phase 2.1 Timer Update | Checksum: 25fc57937
+
+Time (s): cpu = 00:00:00.02 ; elapsed = 00:00:00.01 . Memory (MB): peak = 3785.254 ; gain = 0.000 ; free physical = 181 ; free virtual = 19102
+
+Phase 2.2 Timing Data Collection
+Phase 2.2 Timing Data Collection | Checksum: 25fc57937
+
+Time (s): cpu = 00:00:00.02 ; elapsed = 00:00:00.01 . Memory (MB): peak = 3785.254 ; gain = 0.000 ; free physical = 181 ; free virtual = 19102
+Phase 2 Timer Update And Timing Data Collection | Checksum: 25fc57937
+
+Time (s): cpu = 00:00:00.02 ; elapsed = 00:00:00.01 . Memory (MB): peak = 3785.254 ; gain = 0.000 ; free physical = 181 ; free virtual = 19102
+
+Phase 3 Retarget
+INFO: [Opt 31-1834] Total Chains To Be Transformed Were: 0 AND Number of Transformed insts Created are: 0
+INFO: [Opt 31-138] Pushed 1 inverter(s) to 44 load pin(s).
+INFO: [Opt 31-49] Retargeted 0 cell(s).
+Phase 3 Retarget | Checksum: 2240b6ba5
+
+Time (s): cpu = 00:00:00.08 ; elapsed = 00:00:00.04 . Memory (MB): peak = 3785.254 ; gain = 0.000 ; free physical = 180 ; free virtual = 19101
+Retarget | Checksum: 2240b6ba5
+INFO: [Opt 31-389] Phase Retarget created 0 cells and removed 1 cells
+
+Phase 4 Constant propagation
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+Phase 4 Constant propagation | Checksum: 2d4a9265c
+
+Time (s): cpu = 00:00:00.08 ; elapsed = 00:00:00.05 . Memory (MB): peak = 3785.254 ; gain = 0.000 ; free physical = 179 ; free virtual = 19100
+Constant propagation | Checksum: 2d4a9265c
+INFO: [Opt 31-389] Phase Constant propagation created 0 cells and removed 0 cells
+
+Phase 5 Sweep
+Phase 5 Sweep | Checksum: 277a9ceb7
+
+Time (s): cpu = 00:00:00.09 ; elapsed = 00:00:00.06 . Memory (MB): peak = 3785.254 ; gain = 0.000 ; free physical = 179 ; free virtual = 19100
+Sweep | Checksum: 277a9ceb7
+INFO: [Opt 31-389] Phase Sweep created 0 cells and removed 0 cells
+
+Phase 6 Shift Register Optimization
+INFO: [Opt 31-1064] SRL Remap converted 0 SRLs to 0 registers and converted 0 registers of register chains to 0 SRLs
+Phase 6 Shift Register Optimization | Checksum: 277a9ceb7
+
+Time (s): cpu = 00:00:00.09 ; elapsed = 00:00:00.06 . Memory (MB): peak = 3785.254 ; gain = 0.000 ; free physical = 179 ; free virtual = 19100
+Shift Register Optimization | Checksum: 277a9ceb7
+INFO: [Opt 31-389] Phase Shift Register Optimization created 0 cells and removed 0 cells
+
+Phase 7 Post Processing Netlist
+Phase 7 Post Processing Netlist | Checksum: 277a9ceb7
+
+Time (s): cpu = 00:00:00.09 ; elapsed = 00:00:00.06 . Memory (MB): peak = 3785.254 ; gain = 0.000 ; free physical = 179 ; free virtual = 19100
+Post Processing Netlist | Checksum: 277a9ceb7
+INFO: [Opt 31-389] Phase Post Processing Netlist created 0 cells and removed 0 cells
+
+Phase 8 Finalization
+
+Phase 8.1 Finalizing Design Cores and Updating Shapes
+Phase 8.1 Finalizing Design Cores and Updating Shapes | Checksum: 1baf6e8ff
+
+Time (s): cpu = 00:00:00.14 ; elapsed = 00:00:00.08 . Memory (MB): peak = 3785.254 ; gain = 0.000 ; free physical = 179 ; free virtual = 19101
+
+Phase 8.2 Verifying Netlist Connectivity
+Phase 8.2 Verifying Netlist Connectivity | Checksum: 1baf6e8ff
+
+Time (s): cpu = 00:00:00.15 ; elapsed = 00:00:00.08 . Memory (MB): peak = 3785.254 ; gain = 0.000 ; free physical = 179 ; free virtual = 19101
+Phase 8 Finalization | Checksum: 1baf6e8ff
+
+Time (s): cpu = 00:00:00.15 ; elapsed = 00:00:00.08 . Memory (MB): peak = 3785.254 ; gain = 0.000 ; free physical = 179 ; free virtual = 19101
+Opt_design Change Summary
+=========================
+
+
+-------------------------------------------------------------------------------------------------------------------------
+|  Phase                        |  #Cells created  |  #Cells Removed  |  #Constrained objects preventing optimizations  |
+-------------------------------------------------------------------------------------------------------------------------
+|  Retarget                     |               0  |               1  |                                              0  |
+|  Constant propagation         |               0  |               0  |                                              0  |
+|  Sweep                        |               0  |               0  |                                              0  |
+|  Shift Register Optimization  |               0  |               0  |                                              0  |
+|  Post Processing Netlist      |               0  |               0  |                                              0  |
+-------------------------------------------------------------------------------------------------------------------------
+
+
+Ending Logic Optimization Task | Checksum: 1baf6e8ff
+
+Time (s): cpu = 00:00:00.15 ; elapsed = 00:00:00.09 . Memory (MB): peak = 3785.254 ; gain = 0.000 ; free physical = 179 ; free virtual = 19101
+
+Starting Power Optimization Task
+INFO: [Pwropt 34-132] Skipping clock gating for clocks with a period < 2.00 ns.
+Ending Power Optimization Task | Checksum: 1baf6e8ff
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.01 . Memory (MB): peak = 3785.254 ; gain = 0.000 ; free physical = 179 ; free virtual = 19100
+
+Starting Final Cleanup Task
+Ending Final Cleanup Task | Checksum: 1baf6e8ff
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 3785.254 ; gain = 0.000 ; free physical = 179 ; free virtual = 19100
+
+Starting Netlist Obfuscation Task
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 3785.254 ; gain = 0.000 ; free physical = 179 ; free virtual = 19100
+Ending Netlist Obfuscation Task | Checksum: 1baf6e8ff
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 3785.254 ; gain = 0.000 ; free physical = 179 ; free virtual = 19100
+INFO: [Common 17-83] Releasing license: Implementation
+17 Infos, 0 Warnings, 0 Critical Warnings and 0 Errors encountered.
+opt_design completed successfully
+opt_design: Time (s): cpu = 00:00:09 ; elapsed = 00:00:09 . Memory (MB): peak = 3785.254 ; gain = 872.773 ; free physical = 179 ; free virtual = 19100
+# report_utilization -file vivado_synth.rpt
+INFO: [Common 17-206] Exiting Vivado at Mon Jun  8 17:19:36 2026...
+***** VIVADO SYNTHESIS COMPLETED IN 0h0m42s *****
+INFO: [HLS 200-112] Total CPU user time: 76.36 seconds. Total CPU system time: 8.13 seconds. Total elapsed time: 103.57 seconds; peak allocated memory: 451.770 MB.
+INFO: [vitis-run 60-791] Total elapsed time: 0h 1m 44s
+INFO: [vitis-run 60-1662] Stopping dispatch session having empty uuid.
+Implementation report not found.
+Timing report not found.
+{'CSimResults': [['0'], ['1'], ['0'], ['0'], ['0']], 'CosimResults': [['0'], ['1'], ['0'], ['0'], ['0']], 'CSynthesisReport': {'TargetClockPeriod': '5.00', 'EstimatedClockPeriod': '3.984', 'BestLatency': '8', 'WorstLatency': '8', 'IntervalMin': '3', 'IntervalMax': '3', 'DSP': '0', 'FF': '573', 'LUT': '2265', 'BRAM_18K': '0', 'URAM': '0', 'AvailableBRAM_18K': '624', 'AvailableDSP': '1728', 'AvailableFF': '460800', 'AvailableLUT': '230400', 'AvailableURAM': '96'}, 'VivadoSynthReport': {'LUT': '574', 'FF': '356', 'BRAM_18K': '0', 'URAM': '0', 'DSP48E': '0'}, 'CosimReport': {'RTL': 'Verilog', 'Status': 'Pass', 'LatencyMin': 11, 'LatencyMax': 14, 'IntervalMin': 2, 'IntervalMax': 4, 'LatencyAvg': 12.4, 'IntervalAvg': 2.75}}

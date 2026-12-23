@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/xsl" href="http://localhost:3000/sitemap_style.xsl" ?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>http://localhost:3000</loc>
+  </url>
+  <url>
+    <loc>http://localhost:3000/getting-started/a-train-keras</loc>
+  </url>
+  <url>
+    <loc>http://localhost:3000/getting-started/b-train-pytorch</loc>
+  </url>
+  <url>
+    <loc>http://localhost:3000/getting-started/c-hls4ml-synth</loc>
+  </url>
+  <url>
+    <loc>http://localhost:3000/quantization/a-qkeras</loc>
+  </url>
+  <url>
+    <loc>http://localhost:3000/quantization/b-brevitas</loc>
+  </url>
+  <url>
+    <loc>http://localhost:3000/advanced-config/a-reuse-factor</loc>
+  </url>
+  <url>
+    <loc>http://localhost:3000/advanced-config/b-profiling</loc>
+  </url>
+  <url>
+    <loc>http://localhost:3000/advanced-models/a-qkeras-cnn-svhn</loc>
+  </url>
+  <url>
+    <loc>http://localhost:3000/advanced-models/b-snn</loc>
+  </url>
+  <url>
+    <loc>http://localhost:3000/more-models/a-bdt</loc>
+  </url>
+  <url>
+    <loc>http://localhost:3000/more-models/b-symbolic-regression</loc>
+  </url>
+</urlset>
