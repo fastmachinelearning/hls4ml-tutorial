@@ -3,7 +3,10 @@ __pycache__
 *~
 *.npy
 _build
-model_1
-model_2
-model_3
+exports/
 .DS_Store
+.claude/
+hls4ml_prjs/
+data/
+models/
+6_more_models/outputs/
